@@ -98,7 +98,7 @@ export default function Resume() {
             <article className="flex flex-col gap-6 rounded-[1.35rem] border border-line bg-cream p-6 sm:flex-row sm:items-center sm:p-8">
               <div className="h-28 w-28 shrink-0 overflow-hidden rounded-full bg-white p-1 shadow-sm sm:h-36 sm:w-36 sm:p-1.5">
                 <img
-                  src="/education/aau.png"
+                  src="/education/aau.webp"
                   alt=""
                   className="h-full w-full rounded-full object-cover"
                 />

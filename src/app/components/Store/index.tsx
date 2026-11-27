@@ -102,10 +102,10 @@ export default function Store() {
                   <span className="relative h-2.5 w-2.5 before:absolute before:left-1/2 before:top-0 before:h-full before:w-px before:-translate-x-1/2 before:rotate-45 before:bg-current after:absolute after:left-1/2 after:top-0 after:h-full after:w-px after:-translate-x-1/2 after:-rotate-45 after:bg-current" />
                 </div>
                 <Image
-                  src="/store/apps/notes/screen-dark.png"
+                  src="/store/apps/notes/screen-dark.webp"
                   alt="Notes for Windows, showing a folder of notes and a checklist"
-                  width={2560}
-                  height={1600}
+                  width={1400}
+                  height={875}
                   sizes="(max-width: 1024px) 100vw, 640px"
                   className="h-auto w-full"
                 />

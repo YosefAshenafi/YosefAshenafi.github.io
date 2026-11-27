@@ -24,8 +24,8 @@ export const profile = {
   githubJoined: "2014-05-19",
   telegram: "https://t.me/jossybuilds",
   tiktok: "https://www.tiktok.com/@jossybuilds",
-  portrait: "/portfolio/portrait-figure.png",
-  portraitLight: "/portfolio/portrait-light.png",
+  portrait: "/portfolio/portrait-figure.webp",
+  portraitLight: "/portfolio/portrait-figure.webp",
   languages: "English, Amharic",
   intro:
     "Tech lead and full-stack engineer based in Addis Ababa. Backends, web apps, and mobile — for teams shipping real products.",
@@ -87,7 +87,7 @@ export const projects: Project[] = [
     category: "Mobile",
     description:
       "A calm, private place to save the links you want to come back to. Share from any app, organize with groups and tags, and keep the library on your device. Optional Telegram sync is encrypted before it leaves the phone. The name Yaz is Amharic for “hold it.”",
-    image: "/portfolio/yaz.png",
+    image: "/portfolio/yaz.webp",
     link: "https://play.google.com/store/apps/details?id=com.yaz.app&hl=en_CA",
     tech: ["Android"],
     result: "2026 · Google Play",
@@ -99,7 +99,7 @@ export const projects: Project[] = [
     category: "Web",
     description:
       "Health and fitness platform with practitioner dashboards, client tracking, session analytics, and plan management. Long tenure across multiple iterations of the product.",
-    image: "/portfolio/bawshuman-web.png",
+    image: "/portfolio/bawshuman-web.webp",
     link: "https://bawshuman.com/",
     tech: ["React", "Node", "PostgreSQL"],
     result: "2023 · Senior Engineer",
@@ -110,7 +110,7 @@ export const projects: Project[] = [
     category: "Android",
     description:
       "Mobile companion for the BawsHuman fitness platform. Custom workouts, programmed plans, exercise explorer, and a full training library — built for athletes and their coaches.",
-    image: "/portfolio/bawshuman-mobile.png",
+    image: "/portfolio/bawshuman-mobile.webp",
     link: "https://play.google.com/store/apps/details?id=com.BawsHuman",
     tech: ["React Native", "Node.js"],
     result: "2023 · Google Play",
@@ -121,7 +121,7 @@ export const projects: Project[] = [
     category: "iOS",
     description:
       "Track workouts, meals, sleep, and progress. Built for athletes, trainers, and coaches.",
-    image: "/portfolio/bawshuman-ios.png",
+    image: "/portfolio/bawshuman-ios.webp",
     link: "https://apps.apple.com/us/app/bawshuman/id6499568476",
     tech: ["iOS"],
     result: "2023 · App Store",
@@ -132,7 +132,7 @@ export const projects: Project[] = [
     category: "Web",
     description:
       "The meeting place for hourly job seekers and employers. Fill out one application, apply to as many positions as you'd like — trusted by DQ, Dunkin', and major retail chains.",
-    image: "/portfolio/zippyapp.png",
+    image: "/portfolio/zippyapp.webp",
     link: "https://zippyapp.com/home",
     tech: ["React", "Node", "MongoDB"],
     result: "2021 · Senior Engineer",
@@ -143,7 +143,7 @@ export const projects: Project[] = [
     category: "Web · FinTech",
     description:
       "Ethiopia's first comprehensive stock trading platform. Invest in Ethiopian companies, track Ethio Stock Market movements, and participate in the country's growing economy.",
-    image: "/portfolio/axion.png",
+    image: "/portfolio/axion.webp",
     link: "https://ethioaxion.com",
     tech: ["React", "Django", "PostgreSQL"],
     result: "2023 · Full-stack",
@@ -154,7 +154,7 @@ export const projects: Project[] = [
     category: "Web · Enterprise",
     description:
       "Enterprise expense management module inside CloudX's APSmart suite. Category configuration, GL code mapping, per-employee-type allowance limits, and receipt enforcement.",
-    image: "/portfolio/expensesmart.png",
+    image: "/portfolio/expensesmart.webp",
     link: "https://apsmartnextgen.com/",
     tech: ["React", ".NET", "PostgreSQL"],
     result: "2024 · Senior Engineer",
@@ -165,7 +165,7 @@ export const projects: Project[] = [
     category: "Web · Dashboard",
     description:
       "Fleet management platform for VIP Taxi. Live vehicle tracking, driver and customer records, route statuses, and annual revenue reporting — all denominated in Birr.",
-    image: "/portfolio/viptaxi.png",
+    image: "/portfolio/viptaxi.webp",
     link: "http://viptaxi.sicsoutsourcing.com/",
     tech: ["React", ".NET", "PostgreSQL"],
     result: "2021 · Full-stack",
@@ -176,7 +176,7 @@ export const projects: Project[] = [
     category: "Web · Gov",
     description:
       "Knowledge Management Platform on Gender, Women Peace and Security for the African Union Political Affairs, Peace and Security Department. Resource library, news, and events.",
-    image: "/portfolio/kmp.png",
+    image: "/portfolio/kmp.webp",
     link: "https://aukmp.sicsoutsourcing.com/",
     tech: ["React", "Django", "PostgreSQL"],
     result: "2023 · Full-stack",
@@ -187,7 +187,7 @@ export const projects: Project[] = [
     category: "Web · Real Estate",
     description:
       "Real estate listing platform for apartment search and rental. For Sale, monthly and daily rentals, advanced search filters, multi-language support, and thousands of listings.",
-    image: "/portfolio/misseso.png",
+    image: "/portfolio/misseso.webp",
     link: "https://misesso.com/",
     tech: ["React", "Django", "PostgreSQL"],
     result: "2022 · Full-stack",
@@ -198,7 +198,7 @@ export const projects: Project[] = [
     category: "Web · Dashboard",
     description:
       "Outlet management dashboard for Marathon and Balezaf Breweries. Real-time outlet list, status tracking, agent assignment, approval workflows, and field reporting for back-office teams.",
-    image: "/portfolio/marathon.png",
+    image: "/portfolio/marathon.webp",
     link: "https://marathon.sicsoutsourcing.com/Main/Login",
     tech: ["React", ".NET", "PostgreSQL"],
     result: "2022 · Full-stack",
@@ -209,7 +209,7 @@ export const projects: Project[] = [
     category: "Web",
     description:
       "Minimal, fast Bible reference web app for Awe and Reverence Inc. Verse lookup by reference, NASB scripture, shareable permalinks — distraction-free reading and study.",
-    image: "/portfolio/awesomebible-web.png",
+    image: "/portfolio/awesomebible-web.webp",
     link: "https://awesome.bible/bible",
     tech: ["React", "Node.js"],
     result: "2023 · Full-stack",
@@ -220,7 +220,7 @@ export const projects: Project[] = [
     category: "Android",
     description:
       "Co-buying and investing app. Calculate your buying power and monthly payment, solo or with co-buyers.",
-    image: "/portfolio/pairgap.png",
+    image: "/portfolio/pairgap.webp",
     link: "https://play.google.com/store/search?q=pairgap&c=apps&hl=en_CA",
     tech: ["Android"],
     result: "2026 · Google Play",
@@ -231,7 +231,7 @@ export const projects: Project[] = [
     category: "iOS",
     description:
       "Co-buying and property investing app. See your buying power, check your Readiness Score, and build a profile for potential matches.",
-    image: "/portfolio/pairgap-ios.png",
+    image: "/portfolio/pairgap-ios.webp",
     link: "https://apps.apple.com/us/app/pairgap/id6755288619",
     tech: ["iOS"],
     result: "2026 · App Store",
@@ -242,7 +242,7 @@ export const projects: Project[] = [
     category: "Web",
     description:
       "Curated curriculum platform offering contrarian business education through books by practitioners — covering investing, startups, finance, and economic history.",
-    image: "/portfolio/contrarian.png",
+    image: "/portfolio/contrarian.webp",
     link: "https://www.contrarian.mba/",
     tech: ["React", "Next.js", "Sanity"],
     result: "2022 · Full-stack",
@@ -253,7 +253,7 @@ export const projects: Project[] = [
     category: "Web · OSS",
     description:
       "Open-source bootstrap toolkit and community for hackathon participants. Reusable APIs, code templates, and a project gallery — helping builders ship complete apps in 24 hours.",
-    image: "/portfolio/hacktoolkit.png",
+    image: "/portfolio/hacktoolkit.webp",
     link: "https://www.hacktoolkit.com/",
     tech: ["React", "Node.js", "MongoDB"],
     result: "2021 · Full-stack",
@@ -337,14 +337,14 @@ export const education: ResumeItem[] = [
     title: "M.Sc., Computer & Information Sciences",
     org: "Addis Ababa University",
     description: "",
-    mark: "/education/aau.png",
+    mark: "/education/aau.webp",
   },
   {
     period: "2010 — 2013",
     title: "B.Sc., Computer Science",
     org: "Addis Ababa University",
     description: "",
-    mark: "/education/aau.png",
+    mark: "/education/aau.webp",
   },
   {
     period: "Jul 2024",
