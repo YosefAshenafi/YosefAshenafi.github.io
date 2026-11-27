@@ -113,7 +113,7 @@ export const toolLogos: Record<string, ToolMark> = {
   "ERPNext": siErpnext,
 };
 
-function logoFill(hex: string) {
+export function logoFill(hex: string) {
   const r = parseInt(hex.slice(0, 2), 16);
   const g = parseInt(hex.slice(2, 4), 16);
   const b = parseInt(hex.slice(4, 6), 16);
@@ -123,17 +123,22 @@ function logoFill(hex: string) {
   return `rgb(${lift(r)} ${lift(g)} ${lift(b)})`;
 }
 
+export const toolId = (name: string) =>
+  name.toLowerCase().replace(/#/g, "sharp").replace(/\+/g, "plus").replace(/[^a-z0-9]+/g, "-");
+export const isWordmark = (name: string) => name === "AWS";
+
+// The logos live in one small file, /tools.svg (see app/tools.svg/route.ts), which the
+// browser fetches after the page, instead of being written into the page's HTML.
 export function ToolLogo({ name }: { name: string }) {
-  const icon = toolLogos[name];
-  if (!icon) return null;
-  const wordmark = name === "AWS";
+  if (!toolLogos[name]) return null;
+  const wordmark = isWordmark(name);
   return (
     <svg
       viewBox={wordmark ? "0 14.4 24 5.4" : "0 0 24 24"}
       className={wordmark ? "h-2.5 w-5 shrink-0" : "h-3.5 w-3.5 shrink-0"}
       aria-hidden="true"
     >
-      <path d={icon.path} fill={logoFill(icon.hex)} />
+      <use href={`/tools.svg#${toolId(name)}`} />
     </svg>
   );
 }

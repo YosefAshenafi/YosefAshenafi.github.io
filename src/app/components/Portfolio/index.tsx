@@ -127,7 +127,7 @@ export default function Projects() {
             <article
               key={project.id}
               className="reveal"
-              style={{ ["--reveal-delay" as string]: `${index * 50}ms` }}
+              style={{ ["--reveal-delay" as string]: `${(index % 2) * 60}ms` }}
             >
               <a
                 href={project.link ?? "#contact"}

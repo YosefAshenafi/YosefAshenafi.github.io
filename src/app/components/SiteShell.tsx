@@ -1,11 +1,18 @@
 "use client";
 
-import { ReactNode } from "react";
+import { ReactNode, useEffect } from "react";
 import { Toaster } from "react-hot-toast";
 import { useReveal } from "@/hooks/useReveal";
 
 export default function SiteShell({ children }: { children: ReactNode }) {
   useReveal();
+
+  // Keep a copy of the site on this device so the next visit opens instantly (see public/sw.js).
+  useEffect(() => {
+    if (process.env.NODE_ENV !== "production" || !("serviceWorker" in navigator)) return;
+    if (location.protocol !== "https:") return;
+    navigator.serviceWorker.register("/sw.js").catch(() => {});
+  }, []);
 
   return (
     <>

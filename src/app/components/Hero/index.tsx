@@ -24,20 +24,20 @@ export default function Hero() {
             </p>
             <h1
               className="mt-3 animate-rise font-display text-[2.65rem] font-semibold leading-[1.02] tracking-tight text-balance text-ink min-[420px]:text-5xl sm:text-6xl lg:text-[4.15rem] dark:text-white"
-              style={{ animationDelay: "80ms" }}
+              style={{ animationDelay: "30ms" }}
             >
               Senior software engineer shipping <span className="hero-mark">real products</span>.
             </h1>
             <p
               className="mt-6 max-w-xl animate-rise text-pretty text-base leading-relaxed text-ink/75 sm:text-lg dark:text-white/75"
-              style={{ animationDelay: "160ms" }}
+              style={{ animationDelay: "60ms" }}
             >
               {profile.intro}
             </p>
 
             <div
               className="mt-8 flex animate-rise flex-col gap-3 sm:flex-row sm:flex-wrap"
-              style={{ animationDelay: "240ms" }}
+              style={{ animationDelay: "90ms" }}
             >
               <a href="#work" className="btn-primary">
                 View my work
@@ -56,7 +56,7 @@ export default function Hero() {
 
             <dl
               className="mt-12 grid max-w-lg animate-rise grid-cols-3 gap-4 border-t border-ink/15 pt-8 dark:border-white/15 sm:mt-14 sm:pt-10"
-              style={{ animationDelay: "340ms" }}
+              style={{ animationDelay: "120ms" }}
             >
               {stats.slice(0, 3).map((stat) => (
                 <div key={stat.label}>

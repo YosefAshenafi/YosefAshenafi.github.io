@@ -98,8 +98,8 @@ export default {
       animation: {
         marquee: "marquee 32s linear infinite",
         float: "float 6s ease-in-out infinite",
-        rise: "rise 0.8s cubic-bezier(0.22, 1, 0.36, 1) both",
-        "portrait-in": "portrait-in 1s cubic-bezier(0.22, 1, 0.36, 1) both",
+        rise: "rise 0.45s cubic-bezier(0.22, 1, 0.36, 1) both",
+        "portrait-in": "portrait-in 0.5s cubic-bezier(0.22, 1, 0.36, 1) both",
         "spin-slow": "spin-slow 90s linear infinite",
         "float-soft": "float-soft 7s ease-in-out infinite",
         "glow-soft": "glow-soft 9s ease-in-out infinite",

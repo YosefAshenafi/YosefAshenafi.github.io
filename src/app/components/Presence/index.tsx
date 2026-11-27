@@ -2,28 +2,38 @@ import { GitHubIcon } from "@/components/Icons";
 import { profile } from "@/data";
 import { loadGithub, type ContributionDay } from "@/lib/github";
 import SectionHeading from "../SectionHeading";
+import ContributionGraph from "./ContributionGraph";
+import { LEVELS } from "./levels";
 
-type Day = ContributionDay;
+const DAY_MS = 24 * 60 * 60 * 1000;
 
-// The contribution graph in the site's blue, from empty to busiest.
-const LEVELS = ["#1a1d24", "#172c5c", "#1e43a6", "#2c5fe0", "#4f86f7"];
-
-const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-
-function monthMarks(rows: Day[][]) {
-  const width = Math.max(...rows.map((weekdays) => weekdays.length));
-  const marks: { col: number; label: string }[] = [];
-  let last = "";
-  for (let col = 0; col < width; col += 1) {
-    const day = rows.map((weekdays) => weekdays[col]).find(Boolean);
-    if (!day) continue;
-    const label = MONTHS[Number(day.date.slice(5, 7)) - 1];
-    if (label !== last) {
-      marks.push({ col, label });
-      last = label;
+// Packs GitHub's day cells into a few hundred bytes for the browser to draw.
+function compact(rows: ContributionDay[][]) {
+  const cells = rows.flat();
+  if (!cells.length) return null;
+  const time = (date: string) => Date.parse(`${date}T00:00:00Z`);
+  // The Sunday on or before the first day shown.
+  const first = Math.min(...cells.map((cell) => time(cell.date)));
+  const start = first - new Date(first).getUTCDay() * DAY_MS;
+  const levels = Array.from({ length: 7 }, () => [] as string[]);
+  const counts = Array.from({ length: 7 }, () => [] as number[]);
+  for (const cell of cells) {
+    const days = Math.round((time(cell.date) - start) / DAY_MS);
+    const weekday = days % 7;
+    const col = Math.floor(days / 7);
+    while (levels[weekday].length < col) {
+      levels[weekday].push(" ");
+      counts[weekday].push(0);
     }
+    levels[weekday][col] = String(Math.min(4, Math.max(0, cell.level)));
+    const count = cell.label.match(/^([d,]+) contribution/);
+    counts[weekday][col] = count ? Number(count[1].replace(/,/g, "")) : 0;
   }
-  return { width, marks };
+  return {
+    start: new Date(start).toISOString().slice(0, 10),
+    levels: levels.map((row) => row.join("")),
+    counts,
+  };
 }
 
 export default async function Presence() {
@@ -40,9 +50,7 @@ export default async function Presence() {
     year: "numeric",
     timeZone: "UTC",
   });
-  const rows = data?.rows ?? [];
-  const grid = rows.length ? monthMarks(rows) : null;
-  const dayLabels = ["", "Mon", "", "Wed", "", "Fri", ""];
+  const grid = compact(data?.rows ?? []);
 
   return (
     <section id="github" className="section bg-cream">
@@ -63,59 +71,7 @@ export default async function Presence() {
 
           {grid ? (
             <div className="mt-8 flex min-w-0 flex-col rounded-[1.25rem] border border-line bg-paper p-5 sm:p-6">
-              <div className="min-w-0 overflow-x-auto pb-2">
-                <div className="w-full" style={{ minWidth: `calc(1.75rem + ${grid.width * 14}px)` }}>
-                  <div
-                    className="grid h-4 w-full items-end text-[10px] leading-none text-ink-faint"
-                    style={{ gridTemplateColumns: `1.75rem repeat(${grid.width}, minmax(10px, 1fr))`, columnGap: 3 }}
-                    aria-hidden="true"
-                  >
-                    <span />
-                    {Array.from({ length: grid.width }, (_, col) => {
-                      const mark = grid.marks.find((item) => item.col === col);
-                      return (
-                        <span key={col} className="relative">
-                          {mark ? <span className="absolute bottom-0 left-0 whitespace-nowrap">{mark.label}</span> : null}
-                        </span>
-                      );
-                    })}
-                  </div>
-                  <div
-                    className="mt-1 grid w-full gap-[3px]"
-                    style={{ gridTemplateColumns: `1.75rem repeat(${grid.width}, minmax(10px, 1fr))` }}
-                    role="img"
-                    aria-label={`${data?.total ? `${data.total}+` : "Recent"} GitHub contributions in the last year`}
-                  >
-                    {dayLabels.map((label, weekday) => (
-                      <span
-                        key={label || `day-${weekday}`}
-                        className="flex items-center text-[10px] leading-none text-ink-faint"
-                        style={{ gridColumn: 1, gridRow: weekday + 1 }}
-                        aria-hidden="true"
-                      >
-                        {label}
-                      </span>
-                    ))}
-                    {rows.map((weekdays, weekday) =>
-                      Array.from({ length: grid.width }, (_, col) => {
-                        const day = weekdays[col];
-                        return (
-                          <span
-                            key={day?.date ?? `empty-${weekday}-${col}`}
-                            title={day?.label || undefined}
-                            className="aspect-square w-full rounded-[2px]"
-                            style={{
-                              gridColumn: col + 2,
-                              gridRow: weekday + 1,
-                              backgroundColor: day ? (LEVELS[day.level] ?? LEVELS[0]) : "transparent",
-                            }}
-                          />
-                        );
-                      }),
-                    )}
-                  </div>
-                </div>
-              </div>
+              <ContributionGraph start={grid.start} levels={grid.levels} counts={grid.counts} total={data?.total ?? null} />
               <div className="mt-4 flex h-12 items-center justify-between gap-4 text-xs text-ink-faint">
                 <a href={profile.github} target="_blank" rel="noreferrer" className="font-medium text-brand hover:text-brand-dark">
                   View profile

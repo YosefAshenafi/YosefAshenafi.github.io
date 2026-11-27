@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
-import Script from "next/script";
 import "./globals.css";
 
 const inter = Inter({
@@ -9,13 +8,6 @@ const inter = Inter({
   display: "swap",
 });
 
-// The site is dark. The page opens straight away; "is-ready" starts the hero's entrance animations.
-const themeScript = `(function(){
-  try { localStorage.removeItem("theme"); } catch (e) {}
-  var root = document.documentElement;
-  root.classList.add("dark", "is-ready");
-  root.style.colorScheme = "dark";
-})();`;
 
 export const metadata: Metadata = {
   title: "Yosef Ashenafi — Senior Software Engineer",
@@ -54,11 +46,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${inter.variable} dark`} suppressHydrationWarning>
+    <html lang="en" className={`${inter.variable} dark`} style={{ colorScheme: "dark" }}>
       <body>
-        <Script id="theme-init" strategy="beforeInteractive">
-          {themeScript}
-        </Script>
         {children}
       </body>
     </html>

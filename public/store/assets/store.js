@@ -1,3 +1,8 @@
+// Keep a copy of the site on this device so the next visit opens instantly (see /sw.js).
+if ('serviceWorker' in navigator && location.protocol === 'https:') {
+  addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(() => {}));
+}
+
 // Most visitors arrive from a phone (a link in a video). The apps install on a Windows PC, so say so
 // and offer to send the link to the PC. Nothing is shown on Windows.
 (() => {
