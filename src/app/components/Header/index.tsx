@@ -5,6 +5,7 @@ import { CloseIcon, MenuIcon } from "@/components/Icons";
 import { profile } from "@/data";
 
 const navItems = [
+  { label: "Store", href: "#store" },
   { label: "Work", href: "#work" },
   { label: "Services", href: "#services" },
   { label: "About", href: "#about" },
@@ -81,7 +82,7 @@ export default function Header() {
             <span
               className={`grid h-10 w-10 shrink-0 place-items-center rounded-2xl font-display text-lg font-bold ${
                 onHero
-                  ? "bg-ink text-paper dark:bg-white dark:text-[#202624]"
+                  ? "bg-ink text-paper dark:bg-white dark:text-[#0a0b0e]"
                   : "bg-ink text-paper"
               }`}
             >

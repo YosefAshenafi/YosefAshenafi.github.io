@@ -5,8 +5,8 @@ import SectionHeading from "../SectionHeading";
 
 type Day = ContributionDay;
 
-// GitHub's dark contribution graph, without the neon top step that glows at this size.
-const LEVELS = ["#151b23", "#0e4429", "#006d32", "#26a641", "#2ea043"];
+// The contribution graph in the site's blue, from empty to busiest.
+const LEVELS = ["#1a1d24", "#172c5c", "#1e43a6", "#2c5fe0", "#4f86f7"];
 
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 

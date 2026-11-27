@@ -2,6 +2,7 @@ import { GitHubIcon, LinkedInIcon, MailIcon } from "@/components/Icons";
 import { profile } from "@/data";
 
 const navigation = [
+  { label: "Store", href: "/store/" },
   { label: "Work", href: "#work" },
   { label: "Services", href: "#services" },
   { label: "About", href: "#about" },

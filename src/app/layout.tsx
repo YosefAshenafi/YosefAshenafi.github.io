@@ -1,56 +1,20 @@
 import type { Metadata } from "next";
-import { Roboto } from "next/font/google";
+import { Inter } from "next/font/google";
 import Script from "next/script";
 import "./globals.css";
 
-const roboto = Roboto({
+const inter = Inter({
   subsets: ["latin"],
-  weight: ["400", "500", "700"],
-  variable: "--font-roboto",
+  variable: "--font-sans",
   display: "swap",
 });
 
+// The site is dark. The page opens straight away; "is-ready" starts the hero's entrance animations.
 const themeScript = `(function(){
-  var started = Date.now();
-  var reduce = false;
   try { localStorage.removeItem("theme"); } catch (e) {}
-  try {
-    reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  } catch (e) {}
-  document.documentElement.classList.add("dark");
-  document.documentElement.style.colorScheme = "dark";
-
-  var opened = false;
-  function finish() {
-    if (opened) return;
-    opened = true;
-    document.documentElement.classList.add("is-ready");
-    var boot = document.getElementById("boot");
-    if (!boot) return;
-    if (reduce) {
-      boot.remove();
-      return;
-    }
-    boot.classList.add("boot-out");
-    var remove = function () { if (boot.parentNode) boot.remove(); };
-    boot.addEventListener("animationend", remove, { once: true });
-    window.setTimeout(remove, 800);
-  }
-  function open() {
-    if (reduce) {
-      finish();
-      return;
-    }
-    var wait = Math.max(0, 1500 - (Date.now() - started));
-    window.setTimeout(finish, wait);
-  }
-  function arm() {
-    if (document.readyState === "complete") open();
-    else window.addEventListener("load", open);
-    window.setTimeout(open, 2400);
-  }
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", arm);
-  else arm();
+  var root = document.documentElement;
+  root.classList.add("dark", "is-ready");
+  root.style.colorScheme = "dark";
 })();`;
 
 export const metadata: Metadata = {
@@ -90,19 +54,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${roboto.variable} dark`} suppressHydrationWarning>
+    <html lang="en" className={`${inter.variable} dark`} suppressHydrationWarning>
       <body>
         <Script id="theme-init" strategy="beforeInteractive">
           {themeScript}
         </Script>
-        <div id="boot" role="status" aria-live="polite" aria-label="Loading">
-          <div className="boot-glow" />
-          <div className="boot-lockup">
-            <span className="boot-mark">Y</span>
-            <span className="boot-rule" />
-            <span className="boot-name">Yosef Ashenafi</span>
-          </div>
-        </div>
         {children}
       </body>
     </html>

@@ -18,8 +18,8 @@ export default function SiteShell({ children }: { children: ReactNode }) {
         toastOptions={{
           duration: 4000,
           style: {
-            background: "#121614",
-            color: "#F5F3EE",
+            background: "#16181d",
+            color: "#EDEFF3",
             borderRadius: "999px",
             fontSize: "14px",
             padding: "12px 16px",

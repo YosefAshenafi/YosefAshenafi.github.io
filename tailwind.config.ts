@@ -43,11 +43,11 @@ export default {
         danger: "rgb(var(--danger) / <alpha-value>)",
       },
       fontFamily: {
-        sans: ["var(--font-roboto)", "Roboto", "system-ui", "sans-serif"],
-        display: ["var(--font-roboto)", "Roboto", "system-ui", "sans-serif"],
+        sans: ["var(--font-sans)", "system-ui", "sans-serif"],
+        display: ["var(--font-sans)", "system-ui", "sans-serif"],
       },
       fontWeight: {
-        semibold: "700",
+        semibold: "650",
       },
       fontSize: {
         "2xs": ["0.6875rem", { lineHeight: "1rem" }],

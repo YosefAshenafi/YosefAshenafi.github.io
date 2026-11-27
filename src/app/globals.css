@@ -5,41 +5,41 @@
 @layer base {
   :root {
     --section-spacing: clamp(4.5rem, 8vw, 7.5rem);
-    --paper: 245 243 238;
-    --cream: 251 249 245;
-    --line: 229 225 216;
-    --ink: 18 22 20;
-    --ink-soft: 44 51 47;
-    --ink-muted: 62 71 66;
-    --ink-faint: 92 101 96;
-    --brand: 11 94 66;
-    --brand-fill: 11 94 66;
-    --brand-dark: 8 72 51;
-    --brand-tint: 229 242 236;
-    --brand-glow: 143 217 184;
-    --band: 14 18 16;
-    --on-band: 245 247 244;
-    --on-brand: 247 251 248;
+    --paper: 248 249 251;
+    --cream: 255 255 255;
+    --line: 228 231 236;
+    --ink: 15 17 21;
+    --ink-soft: 45 49 57;
+    --ink-muted: 75 81 92;
+    --ink-faint: 107 114 128;
+    --brand: 37 99 235;
+    --brand-fill: 37 99 235;
+    --brand-dark: 29 78 216;
+    --brand-tint: 234 241 255;
+    --brand-glow: 147 197 253;
+    --band: 11 13 17;
+    --on-band: 244 246 250;
+    --on-brand: 255 255 255;
     --danger: 159 18 57;
     color-scheme: light;
   }
 
   .dark {
-    --paper: 12 15 14;
-    --cream: 24 30 27;
-    --line: 48 58 53;
-    --ink: 236 239 236;
-    --ink-soft: 214 220 216;
-    --ink-muted: 186 194 189;
-    --ink-faint: 154 164 158;
-    --brand: 143 217 184;
-    --brand-fill: 18 122 86;
-    --brand-dark: 22 148 104;
-    --brand-tint: 28 48 40;
-    --brand-glow: 143 217 184;
-    --band: 8 11 10;
-    --on-band: 236 239 236;
-    --on-brand: 247 251 248;
+    --paper: 10 11 14;
+    --cream: 19 21 26;
+    --line: 38 42 51;
+    --ink: 237 239 243;
+    --ink-soft: 213 217 224;
+    --ink-muted: 168 175 189;
+    --ink-faint: 134 142 158;
+    --brand: 125 176 255;
+    --brand-fill: 37 99 235;
+    --brand-dark: 59 125 246;
+    --brand-tint: 22 32 56;
+    --brand-glow: 147 197 253;
+    --band: 7 8 11;
+    --on-band: 237 239 243;
+    --on-brand: 255 255 255;
     --danger: 251 113 133;
     color-scheme: dark;
   }
@@ -66,7 +66,8 @@
 
   body {
     @apply bg-paper font-sans text-ink antialiased;
-    font-family: var(--font-roboto), Roboto, system-ui, sans-serif;
+    font-family: var(--font-sans), system-ui, sans-serif;
+    font-feature-settings: "cv11", "ss01";
     text-rendering: optimizeLegibility;
     overflow-x: clip;
   }
@@ -79,8 +80,8 @@
   }
 
   ::selection {
-    background: #0b5e42;
-    color: #fbf9f5;
+    background: #2563eb;
+    color: #ffffff;
   }
 
   h1,
@@ -99,7 +100,7 @@
   }
 
   :focus-visible {
-    outline: 2px solid #0b5e42;
+    outline: 2px solid #2563eb;
     outline-offset: 3px;
   }
 
@@ -151,7 +152,7 @@
   }
 
   .hero-stage {
-    background-color: #313734;
+    background-color: #f3f5f9;
   }
 
   .hero-glow {
@@ -172,7 +173,7 @@
     left: -8rem;
     width: 34rem;
     height: 34rem;
-    background: radial-gradient(circle, #f7fdf9 0%, rgba(214, 236, 222, 0) 64%);
+    background: radial-gradient(circle, #ffffff 0%, rgba(219, 230, 255, 0) 64%);
     animation: hero-drift 7s ease-in-out infinite;
   }
 
@@ -181,16 +182,16 @@
     left: 6%;
     width: 20rem;
     height: 20rem;
-    background: radial-gradient(circle, rgba(143, 196, 168, 0.72) 0%, rgba(214, 236, 222, 0) 68%);
+    background: radial-gradient(circle, rgba(147, 180, 253, 0.6) 0%, rgba(219, 230, 255, 0) 68%);
     animation: hero-drift 9s ease-in-out infinite reverse;
   }
 
   .dark .hero-glow span:first-child {
-    background: radial-gradient(circle, rgba(186, 224, 204, 0.42) 0%, rgba(49, 55, 52, 0) 66%);
+    background: radial-gradient(circle, rgba(59, 110, 246, 0.26) 0%, rgba(10, 11, 14, 0) 66%);
   }
 
   .dark .hero-glow span:last-child {
-    background: radial-gradient(circle, rgba(255, 255, 255, 0.16) 0%, rgba(49, 55, 52, 0) 68%);
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.09) 0%, rgba(10, 11, 14, 0) 68%);
   }
 
   .hero-figure {
@@ -225,8 +226,8 @@
     pointer-events: none;
     background: radial-gradient(
       circle,
-      rgba(186, 224, 204, 0.28) 0%,
-      rgba(49, 55, 52, 0) 68%
+      rgba(96, 140, 255, 0.13) 0%,
+      rgba(10, 11, 14, 0) 68%
     );
     transform: translate3d(32vw, 38vh, 0) translate(-50%, -50%);
   }
@@ -281,28 +282,18 @@
     .hero-stage {
       background-image: radial-gradient(
         ellipse 30% 42% at 22% 30%,
-        #f3fbf6 0%,
-        rgba(214, 236, 222, 0) 72%
+        #ffffff 0%,
+        rgba(219, 230, 255, 0) 72%
       );
     }
   }
 
+  /* Neutral night sky: a faint blue light at the top, fading into the page colour below. */
   .dark .hero-stage {
-    background-color: #313734;
-    background-image: linear-gradient(
-      180deg,
-      #313734 0%,
-      #363c39 14%,
-      #333937 32%,
-      #303634 44%,
-      #2c3230 54%,
-      #282e2b 64%,
-      #252a28 74%,
-      #222725 84%,
-      #1e2422 100%
-    );
-    background-size: 100% calc(100% - 6rem);
-    background-position: bottom;
+    background-color: rgb(var(--paper));
+    background-image:
+      radial-gradient(ellipse 70% 55% at 70% -10%, rgba(37, 99, 235, 0.16) 0%, rgba(10, 11, 14, 0) 70%),
+      linear-gradient(180deg, #14161c 0%, #111318 40%, rgb(var(--paper)) 100%);
     background-repeat: no-repeat;
   }
 
@@ -367,140 +358,6 @@
       transparent
     );
     mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
-  }
-}
-
-#boot {
-  position: fixed;
-  inset: 0;
-  z-index: 100;
-  display: grid;
-  place-items: center;
-  overflow: hidden;
-  background: #1e2422;
-  color: #f4f7f5;
-}
-
-.dark #boot {
-  background: #1e2422;
-  color: #f4f7f5;
-}
-
-html:has(#boot) {
-  overflow: hidden;
-}
-
-.boot-glow {
-  position: absolute;
-  width: 18rem;
-  height: 18rem;
-  border-radius: 9999px;
-  background: radial-gradient(circle, rgba(186, 224, 204, 0.2) 0%, rgba(30, 36, 34, 0) 68%);
-  animation: boot-bloom 1.4s cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-.dark .boot-glow {
-  background: radial-gradient(circle, rgba(186, 224, 204, 0.2) 0%, rgba(30, 36, 34, 0) 68%);
-}
-
-.boot-lockup {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.9rem;
-}
-
-.boot-mark {
-  display: grid;
-  width: 3.5rem;
-  height: 3.5rem;
-  place-items: center;
-  border-radius: 1.1rem;
-  background: #202624;
-  color: #f7fdf9;
-  font-size: 1.45rem;
-  font-weight: 700;
-  letter-spacing: -0.04em;
-  animation: boot-mark 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-.dark .boot-mark {
-  background: #f7fdf9;
-  color: #202624;
-}
-
-.boot-rule {
-  width: 7.25rem;
-  height: 1.5px;
-  background: currentColor;
-  opacity: 0.7;
-  transform-origin: center;
-  animation: boot-rule 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.28s both;
-}
-
-.boot-name {
-  font-size: 0.68rem;
-  font-weight: 700;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
-  animation: boot-name 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.42s both;
-}
-
-#boot.boot-out {
-  animation: boot-leave 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-  pointer-events: none;
-}
-
-@keyframes boot-bloom {
-  from {
-    opacity: 0;
-    transform: scale(0.72);
-  }
-  to {
-    opacity: 1;
-    transform: scale(1);
-  }
-}
-
-@keyframes boot-mark {
-  from {
-    opacity: 0;
-    transform: translateY(10px) scale(0.92);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-
-@keyframes boot-rule {
-  from {
-    opacity: 0;
-    transform: scaleX(0);
-  }
-  to {
-    opacity: 0.7;
-    transform: scaleX(1);
-  }
-}
-
-@keyframes boot-name {
-  from {
-    opacity: 0;
-    letter-spacing: 0.34em;
-  }
-  to {
-    opacity: 1;
-    letter-spacing: 0.22em;
-  }
-}
-
-@keyframes boot-leave {
-  to {
-    opacity: 0;
-    transform: translateY(-1.75rem);
-    visibility: hidden;
   }
 }
 

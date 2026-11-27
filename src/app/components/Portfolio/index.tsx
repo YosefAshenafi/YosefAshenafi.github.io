@@ -17,7 +17,7 @@ function BrowserFrame({
       <div className="mb-2.5 flex items-center gap-1.5 px-1.5" aria-hidden="true">
         <span className="h-2 w-2 rounded-full bg-[#E7C8C4]" />
         <span className="h-2 w-2 rounded-full bg-[#E7DDB8]" />
-        <span className="h-2 w-2 rounded-full bg-[#C9DDD2]" />
+        <span className="h-2 w-2 rounded-full bg-[#C9D4E8]" />
       </div>
       <div className="relative aspect-[16/10] overflow-hidden rounded-xl bg-brand-tint">
         {src ? (

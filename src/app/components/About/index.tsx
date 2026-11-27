@@ -26,7 +26,7 @@ export default function About() {
       <div className="shell">
         <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
           <div className="reveal relative mx-auto w-full max-w-lg lg:mx-0">
-            <div className="relative aspect-[4/5] overflow-hidden rounded-[1.75rem] bg-[#d6ecde] shadow-soft dark:bg-[#2a302c]">
+            <div className="relative aspect-[4/5] overflow-hidden rounded-[1.75rem] bg-[#e8eefb] shadow-soft dark:bg-[#171a21]">
               <Image
                 src={profile.portraitLight}
                 alt="Portrait of Yosef Ashenafi"
