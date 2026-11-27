@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Store · Free apps for Windows by Yosef Ashenafi</title>
-<meta name="description" content="Small, free apps for Windows 10 and 11. No ads, no accounts, nothing collected. Download, install in a minute, done.">
-<meta property="og:title" content="Free apps for Windows">
-<meta property="og:description" content="Small, free apps for Windows 10 and 11 by Yosef Ashenafi. No ads, no accounts.">
+<title>Store · Free apps for Windows and Android by Yosef Ashenafi</title>
+<meta name="description" content="Small, free apps for Windows and Android. No ads, no accounts, and your data stays on your device. Download, install in a minute, done.">
+<meta property="og:title" content="Free apps for Windows and Android">
+<meta property="og:description" content="Small, free apps by Yosef Ashenafi. No ads, no accounts, and your data stays on your device.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://yosefashenafi.github.io/store/">
 <meta property="og:image" content="https://yosefashenafi.github.io/store/apps/notes/screen-dark.png">
@@ -14,7 +14,7 @@
 <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/style.css">
 </head>
-<body>
+<body data-platform="all">
 
 <header class="top">
   <div class="wrap">
@@ -35,44 +35,58 @@
 <main>
   <section class="hero">
     <div class="wrap">
-      <h1>Free, small apps for Windows.</h1>
-      <p>Useful tools I build and give away. No ads, no accounts, and nothing leaves your PC. Download one, install it in under a minute, and it's yours.</p>
+      <h1>Free, useful apps for your PC and phone.</h1>
+      <p>Tools I build and give away, for Windows and Android. No ads, no accounts, and your data stays on your device. Download one, install it in a minute, and it's yours.</p>
     </div>
   </section>
 
   <section class="section" id="apps">
     <div class="wrap">
-      <h2>Apps</h2>
+      <div class="bar">
+        <h2>Apps</h2>
+        <div class="filters" role="group" aria-label="Show apps for">
+          <button type="button" data-filter="all" aria-pressed="true">All</button>
+          <button type="button" data-filter="windows" aria-pressed="false">Windows</button>
+          <button type="button" data-filter="android" aria-pressed="false">Android</button>
+        </div>
+      </div>
       <div class="grid">
 
-        <a class="card" href="apps/notes/">
+        <a class="card" href="apps/kise/" data-platform="android">
+          <div class="head">
+            <img src="apps/kise/icon.png" alt="" width="64" height="64">
+            <div><h3>Kise</h3><div class="cat">Finance</div></div>
+          </div>
+          <p class="blurb">Know where every birr goes. Kise reads the SMS your bank already sends and shows your money in, out and left over. No typing.</p>
+          <div class="foot">
+            <span class="plat"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M3 11.5a5 5 0 0 1 10 0z"/><path d="M4.6 5.2l1.1 1.6M11.4 5.2l-1.1 1.6" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>Android · 54 MB</span>
+            <span class="tag">Free</span>
+          </div>
+        </a>
+
+        <a class="card" href="apps/notes/" data-platform="windows">
           <div class="head">
             <img src="apps/notes/icon.png" alt="" width="64" height="64">
             <div><h3>Notes</h3><div class="cat">Productivity</div></div>
           </div>
           <p class="blurb">A clean notes app with folders, checklists and search. Make it see-through, or float it as a small circle on your screen.</p>
-          <div class="foot"><span>Version 1.7.0 · 38 KB</span><span class="tag">Free</span></div>
+          <div class="foot">
+            <span class="plat"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M2 2h5.5v5.5H2zM8.5 2H14v5.5H8.5zM2 8.5h5.5V14H2zM8.5 8.5H14V14H8.5z"/></svg>Windows · 38 KB</span>
+            <span class="tag">Free</span>
+          </div>
         </a>
 
-        <a class="card" href="apps/snap/">
+        <a class="card" href="apps/snap/" data-platform="windows">
           <div class="head">
             <img src="apps/snap/icon.png" alt="" width="64" height="64">
             <div><h3>Snap</h3><div class="cat">Utilities</div></div>
           </div>
           <p class="blurb">Screenshots in one shortcut. The screen freezes, menus included; select an area, draw arrows and boxes, and it's copied.</p>
-          <div class="foot"><span>Version 1.0.0 · 35 KB</span><span class="tag">Free</span></div>
-        </a>
-
-        <div class="card soon">
-          <div class="head">
-            <div class="icon-soon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/></svg>
-            </div>
-            <div><h3>Podcasts</h3><div class="cat">Coming soon</div></div>
+          <div class="foot">
+            <span class="plat"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M2 2h5.5v5.5H2zM8.5 2H14v5.5H8.5zM2 8.5h5.5V14H2zM8.5 8.5H14V14H8.5z"/></svg>Windows · 35 KB</span>
+            <span class="tag">Free</span>
           </div>
-          <p class="blurb">A simple podcast player for Windows. Follow along to hear when it's ready.</p>
-          <div class="foot"><span>In the works</span></div>
-        </div>
+        </a>
 
       </div>
     </div>
@@ -85,17 +99,17 @@
         <div class="point">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5.5c0 4.4-3 8-7 9.5-4-1.5-7-5.1-7-9.5V6z"/><path d="M9 12l2 2 4-4"/></svg>
           <h3>Private</h3>
-          <p>Everything stays on your PC. No sign-in, no tracking, no internet needed after you download.</p>
+          <p>Everything stays on your device. No sign-in, no tracking, and nothing is sent anywhere.</p>
         </div>
         <div class="point">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M13 3L5 13.5h6L10 21l8-10.5h-6z"/></svg>
-          <h3>Tiny</h3>
-          <p>Each download is under 50 KB, smaller than a photo. They start instantly and stay out of the way.</p>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.4-7-10.2A4.3 4.3 0 0 1 12 8a4.3 4.3 0 0 1 7 2.8C19 16.6 12 21 12 21z"/></svg>
+          <h3>Free, with no ads</h3>
+          <p>No trials, no subscriptions and no ads. Each app does one job well and stays out of your way.</p>
         </div>
         <div class="point">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4" width="17" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
-          <h3>Made for Windows 11</h3>
-          <p>They install like normal apps (Start menu, Uninstall in Settings) and work with Smart App Control turned on.</p>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v11.5M7.5 10L12 14.5 16.5 10M4.5 20h15"/></svg>
+          <h3>Easy to install</h3>
+          <p>Every app has short install steps, including what to tap when Windows or Android asks if you're sure.</p>
         </div>
       </div>
     </div>

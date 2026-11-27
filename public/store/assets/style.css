@@ -110,6 +110,7 @@ p { margin: 0; }
   transition: transform .15s ease, box-shadow .15s ease;
 }
 a.card:hover { text-decoration: none; transform: translateY(-2px); }
+.card[hidden] { display: none; }
 .card .head { display: flex; gap: 14px; align-items: center; }
 .card .head img { width: 64px; height: 64px; }
 .card h3 { font-size: 18px; font-weight: 600; }
@@ -193,6 +194,42 @@ dl.facts { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 8px 1
 dl.facts dt { color: var(--muted); }
 dl.facts dd { margin: 0; }
 
+/* ---------- platforms ---------- */
+.plat { display: inline-flex; align-items: center; gap: 5px; color: var(--muted); font-size: 12px; font-weight: 600; }
+.plat svg { width: 13px; height: 13px; }
+.filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+.filters button {
+  height: 32px; padding: 0 14px; border-radius: 99px;
+  border: 1px solid var(--line); background: var(--surface); color: var(--text);
+  font: 600 13px var(--font); cursor: pointer;
+}
+.filters button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-text); }
+.section > .wrap > .bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; }
+.section > .wrap > .bar h2 { font-size: 22px; font-weight: 600; margin-bottom: 18px; }
+
+/* ---------- phone app pages ---------- */
+.amh { color: var(--muted); font-weight: 500; font-size: .7em; margin-left: 6px; }
+.started { margin-top: 14px; padding: 12px 14px; border-radius: 10px; background: var(--accent-soft); font-size: 14px; max-width: 60ch; }
+.on-pc {
+  display: flex; align-items: center; gap: 16px;
+  padding: 16px 20px; margin-bottom: 28px;
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+}
+.on-pc[hidden] { display: none; }
+.on-pc > svg { width: 34px; height: 34px; flex: none; color: var(--accent); }
+.on-pc > div { flex: 1; }
+.on-pc p { color: var(--muted); font-size: 14px; margin-top: 2px; }
+.addr { font-family: ui-monospace, Consolas, monospace; font-size: 13px; color: var(--text); background: var(--surface-2); border: 1px solid var(--line); border-radius: 6px; padding: 1px 6px; white-space: nowrap; }
+.phones { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
+.phones figure { margin: 0; }
+.phones img {
+  width: 100%; height: auto; border-radius: 22px;
+  border: 1px solid var(--line);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, .08), 0 18px 44px rgba(0, 0, 0, .14);
+  background: var(--surface);
+}
+.phones figcaption { color: var(--muted); font-size: 13px; text-align: center; margin-top: 12px; }
+
 /* ---------- footer ---------- */
 footer { border-top: 1px solid var(--line); margin-top: 32px; padding: 28px 0 40px; color: var(--muted); font-size: 13px; }
 footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; }
@@ -205,5 +242,12 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: s
   .app-head img.icon { width: 88px; height: 88px; }
   .cols { grid-template-columns: 1fr; }
   .phone .wrap { flex-direction: column; align-items: stretch; }
+  .on-pc { flex-wrap: wrap; }
+  /* Phone screens scroll sideways instead of shrinking to stamps. */
+  .phones {
+    display: flex; overflow-x: auto; scroll-snap-type: x mandatory;
+    margin: 0 -20px; padding: 4px 20px 16px; gap: 14px;
+  }
+  .phones figure { flex: 0 0 62%; scroll-snap-align: center; }
 }
 @media (prefers-reduced-motion: reduce) { .card { transition: none; } }

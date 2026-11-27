@@ -16,7 +16,7 @@ export default function Hero() {
               className="group mb-6 inline-flex animate-rise items-center gap-2 self-start rounded-full border border-ink/10 bg-ink/[0.04] py-1 pl-1 pr-3.5 text-sm text-ink/80 backdrop-blur transition-colors hover:border-brand/50 hover:text-ink dark:border-white/10 dark:bg-white/[0.04] dark:text-white/80 dark:hover:text-white"
             >
               <span className="rounded-full bg-brand-fill px-2.5 py-0.5 text-xs font-semibold text-on-brand">New</span>
-              Free Windows apps in my Store
+              Free apps in my Store
               <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
             </a>
             <p className="animate-rise text-sm font-medium text-ink/75 dark:text-white/75">
