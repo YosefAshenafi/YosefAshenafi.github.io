@@ -71,46 +71,27 @@ export default function Hero() {
             </dl>
           </div>
 
-          <div className="relative h-[30rem] w-full sm:h-[36rem] lg:min-h-[calc(100svh-8rem)]">
-            <div className="hero-figure absolute inset-0">
-              <Image
-                src={profile.portraitLight}
-                alt=""
-                fill
-                priority
-                sizes="(max-width: 1024px) 90vw, 640px"
-                className="animate-portrait-in object-contain object-bottom motion-reduce:animate-none dark:hidden lg:hidden"
-              />
-              <Image
-                src={profile.portrait}
-                alt=""
-                fill
-                priority
-                sizes="(max-width: 1024px) 90vw, 640px"
-                className="hidden animate-portrait-in object-contain object-bottom motion-reduce:animate-none dark:block lg:dark:hidden"
-              />
+          <div className="flex justify-center pb-20 pt-6 lg:justify-end lg:pb-12 lg:pr-10 lg:pt-10">
+            <div className="hero-orb animate-portrait-in motion-reduce:animate-none">
+              <span className="hero-orb-orbit" aria-hidden="true">
+                <i style={{ "--a": "20deg" } as React.CSSProperties} />
+                <i style={{ "--a": "150deg" } as React.CSSProperties} />
+                <i style={{ "--a": "255deg" } as React.CSSProperties} />
+              </span>
+              <span className="hero-orb-disc" aria-hidden="true" />
+              <span className="hero-orb-ring" aria-hidden="true" />
+              <div className="hero-orb-figure">
+                <Image
+                  src={profile.portrait}
+                  alt="Portrait of Yosef Ashenafi"
+                  width={963}
+                  height={1498}
+                  priority
+                  sizes="(max-width: 640px) 86vw, 480px"
+                />
+              </div>
             </div>
           </div>
-      </div>
-      <div className="hero-portrait pointer-events-none absolute bottom-0 top-24 hidden w-[min(36vw,32rem)] animate-portrait-in motion-reduce:animate-none lg:block">
-        <div className="hero-figure absolute inset-0">
-        <Image
-          src={profile.portraitLight}
-          alt="Portrait of Yosef Ashenafi"
-          fill
-          priority
-          sizes="640px"
-          className="object-contain object-bottom dark:hidden"
-        />
-        <Image
-          src={profile.portrait}
-          alt=""
-          fill
-          priority
-          sizes="640px"
-          className="hidden object-contain object-top dark:block"
-        />
-        </div>
       </div>
     </section>
   );
