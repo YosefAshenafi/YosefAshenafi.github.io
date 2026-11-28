@@ -1,15 +1,20 @@
-// Keeps a copy of the site on the visitor's device so later visits open instantly.
+// Keeps a copy of the site on the visitor's device so it still opens when the
+// network is slow or gone, without ever hiding a newer version of a page.
 //
 // - Next.js build files (/_next/static/) never change once published (their names
 //   carry a hash), so they are served from the device and only fetched once.
-// - Pages, images, fonts and the store's files are served from the device right away,
-//   and a fresh copy is fetched in the background for the next visit.
+// - Pages and the store's scripts and styles are fetched fresh first. The saved copy is
+//   used only when the network takes longer than NETWORK_WAIT_MS or fails, so a new
+//   deploy shows up on the next visit instead of one visit later.
+// - Images and fonts are served from the device right away, and a fresh copy is
+//   fetched in the background for the next visit.
 // - Downloads (/store/downloads/) and other sites are never touched.
 //
 // Bump VERSION to throw away every saved copy.
-const VERSION = "v1";
+const VERSION = "v2";
 const BUILD = `build-${VERSION}`;
 const FILES = `files-${VERSION}`;
+const NETWORK_WAIT_MS = 2500;
 
 self.addEventListener("install", () => self.skipWaiting());
 
@@ -38,7 +43,13 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
-  event.respondWith(fromDeviceThenRefresh(event, request, request.mode === "navigate"));
+  const isPage = request.mode === "navigate";
+  if (isPage || /\.(html|css|js|json|txt)$/.test(url.pathname)) {
+    event.respondWith(fromNetworkFirst(event, request, isPage));
+    return;
+  }
+
+  event.respondWith(fromDeviceThenRefresh(event, request));
 });
 
 async function fromDeviceFirst(request) {
@@ -50,16 +61,38 @@ async function fromDeviceFirst(request) {
   return response;
 }
 
-async function fromDeviceThenRefresh(event, request, isPage) {
+async function fromNetworkFirst(event, request, isPage) {
   const cache = await caches.open(FILES);
   // Pages are saved without their query string, so links shared with tracking
   // parameters (?fbclid=…, ?utm_…) still open from the saved copy.
   const key = isPage ? stripQuery(request.url) : request;
-  const saved = await cache.match(key);
 
   const fresh = fetch(request)
     .then((response) => {
       if (response.ok && response.type === "basic") cache.put(key, response.clone());
+      return response;
+    })
+    .catch(() => null);
+  event.waitUntil(fresh);
+
+  const slow = new Promise((resolve) => setTimeout(() => resolve("slow"), NETWORK_WAIT_MS));
+  const first = await Promise.race([fresh, slow]);
+  if (first && first !== "slow") return first;
+
+  // The network is slow or down: use the saved copy if there is one, otherwise keep waiting.
+  const saved = await cache.match(key);
+  if (saved) return saved;
+  const response = await fresh;
+  return response || Response.error();
+}
+
+async function fromDeviceThenRefresh(event, request) {
+  const cache = await caches.open(FILES);
+  const saved = await cache.match(request);
+
+  const fresh = fetch(request)
+    .then((response) => {
+      if (response.ok && response.type === "basic") cache.put(request, response.clone());
       return response;
     })
     .catch(() => null);

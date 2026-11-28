@@ -7,11 +7,22 @@ import { useReveal } from "@/hooks/useReveal";
 export default function SiteShell({ children }: { children: ReactNode }) {
   useReveal();
 
-  // Keep a copy of the site on this device so the next visit opens instantly (see public/sw.js).
+  // Keep a copy of the site on this device so it opens without a network (see public/sw.js).
+  // When a new sw.js replaces an old one, the page on screen may be an old saved copy,
+  // so reload once to show the current version.
   useEffect(() => {
     if (process.env.NODE_ENV !== "production" || !("serviceWorker" in navigator)) return;
     if (location.protocol !== "https:") return;
-    navigator.serviceWorker.register("/sw.js").catch(() => {});
+    const sw = navigator.serviceWorker;
+    if (sw.controller) {
+      let reloaded = false;
+      sw.addEventListener("controllerchange", () => {
+        if (reloaded) return;
+        reloaded = true;
+        location.reload();
+      });
+    }
+    sw.register("/sw.js").catch(() => {});
   }, []);
 
   return (

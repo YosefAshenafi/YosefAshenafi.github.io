@@ -1,6 +1,17 @@
-// Keep a copy of the site on this device so the next visit opens instantly (see /sw.js).
+// Keep a copy of the site on this device so it opens without a network (see /sw.js).
+// When a new sw.js replaces an old one, the page on screen may be an old saved copy,
+// so reload once to show the current version.
 if ('serviceWorker' in navigator && location.protocol === 'https:') {
-  addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(() => {}));
+  const sw = navigator.serviceWorker;
+  if (sw.controller) {
+    let reloaded = false;
+    sw.addEventListener('controllerchange', () => {
+      if (reloaded) return;
+      reloaded = true;
+      location.reload();
+    });
+  }
+  addEventListener('load', () => sw.register('/sw.js').catch(() => {}));
 }
 
 // Most visitors arrive from a phone (a link in a video). Each page says which platform its app is for
