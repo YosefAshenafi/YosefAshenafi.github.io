@@ -60,7 +60,7 @@ export default function Store() {
                 Free apps for your computer and phone
               </h2>
               <p className="mt-4 max-w-md text-pretty text-base leading-relaxed text-ink-muted sm:text-lg">
-                Useful tools I build and give away, for Windows, Mac and Android. No ads, no accounts, and your data stays on your device.
+                Every app in the Store is designed and built by me, and given away free, for Windows, Mac and Android. No ads, no accounts, and your data stays on your device.
               </p>
 
               <ul className="mt-8 grid grid-cols-1 gap-3">

@@ -94,6 +94,26 @@ export const projects: Project[] = [
     featured: true,
   },
   {
+    id: 21,
+    title: "Yegna ERP",
+    category: "Web · Enterprise",
+    description:
+      "An ERP for Ethiopian businesses written from scratch, in Amharic, Afaan Oromoo and English and on the Ethiopian calendar. HR and payroll under Ethiopian tax and labour law, Peachtree-style accounting, stock, point of sale, CRM, and e-invoicing with the Ministry of Revenues, sold to each company as a package of modules.",
+    image: "/portfolio/yegnaerp.webp",
+    tech: ["React", "FastAPI", "PostgreSQL"],
+    result: "2026 · In development",
+  },
+  {
+    id: 22,
+    title: "ERP Lite",
+    category: "Web · Enterprise",
+    description:
+      "An ERP for Ethiopian businesses built on ERPNext and run as a service: each merchant gets its own site and database with the modules of the package it bought. Selling, stock, Peachtree-style finance, HR and payroll set up for Ethiopia, and e-invoicing that registers every sale with the Ministry of Revenues.",
+    image: "/portfolio/erplite.webp",
+    tech: ["ERPNext", "FastAPI", "React"],
+    result: "2026 · In development",
+  },
+  {
     id: 2,
     title: "BawsHuman: Health Platform",
     category: "Web",
