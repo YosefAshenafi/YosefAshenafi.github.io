@@ -69,6 +69,15 @@ preview` sends them to phones that already have this version.
 
 Then commit and push the website. GitHub Pages updates in a minute or two.
 
+Fair is not listed yet: `apps/fair/` exists but nothing links to it, and it is marked `noindex`,
+because its APK isn't built. The Fair repository's "Build APK" workflow commits it to the `dist`
+branch (it needs the `FAIR_STORE_PASSWORD` and `FAIR_KEY_PASSWORD` secrets). To list it:
+
+1. `git fetch origin dist && git show origin/dist:Fair-0.1.0.apk > Fair-0.1.0.apk` in the Fair
+   repository, then move the file into `downloads/`.
+2. In `apps/fair/index.html`, replace `__SIZE__` with the size and remove the `noindex` line.
+3. Add a card for it on `index.html` and in `src/app/components/Store/index.tsx`.
+
 ## Add a new app
 
 1. Copy `apps/snap/` (Windows) or `apps/kise/` (Android) to `apps/<new-app>/`, then replace the icon,

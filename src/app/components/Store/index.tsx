@@ -14,13 +14,6 @@ const apps = [
     meta: "Android · 54 MB",
   },
   {
-    name: "Fair",
-    blurb: "A free ride app for Ethiopia. Drivers keep 100% of the fare.",
-    icon: "/store/apps/fair/icon.png",
-    href: "/store/apps/fair/",
-    meta: "Android · __SIZE__",
-  },
-  {
     name: "jterm",
     blurb: "A fast terminal with split panes, a file tree, editor and Git.",
     icon: "/store/apps/jterm/icon.png",
