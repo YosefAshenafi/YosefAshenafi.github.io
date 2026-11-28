@@ -14,6 +14,27 @@ const apps = [
     meta: "Android · 54 MB",
   },
   {
+    name: "Fair",
+    blurb: "A free ride app for Ethiopia. Drivers keep 100% of the fare.",
+    icon: "/store/apps/fair/icon.png",
+    href: "/store/apps/fair/",
+    meta: "Android · __SIZE__",
+  },
+  {
+    name: "jterm",
+    blurb: "A fast terminal with split panes, a file tree, editor and Git.",
+    icon: "/store/apps/jterm/icon.png",
+    href: "/store/apps/jterm/",
+    meta: "Windows · 3 MB",
+  },
+  {
+    name: "Glass Notes",
+    blurb: "See-through notes that stay on top of your other windows.",
+    icon: "/store/apps/glassnotes/icon.png",
+    href: "/store/apps/glassnotes/",
+    meta: "Mac · 2.3 MB",
+  },
+  {
     name: "Notes",
     blurb: "Folders, checklists, see-through mode, and a floating circle.",
     icon: "/store/apps/notes/icon.png",
@@ -43,10 +64,10 @@ export default function Store() {
             <div className="min-w-0">
               <p className="eyebrow">Store</p>
               <h2 className="mt-4 font-display text-[2rem] font-semibold leading-[1.1] tracking-tight text-balance text-ink sm:text-5xl">
-                Free apps for your PC and phone
+                Free apps for your computer and phone
               </h2>
               <p className="mt-4 max-w-md text-pretty text-base leading-relaxed text-ink-muted sm:text-lg">
-                Useful tools I build and give away, for Windows and Android. No ads, no accounts, and your data stays on your device.
+                Useful tools I build and give away, for Windows, Mac and Android. No ads, no accounts, and your data stays on your device.
               </p>
 
               <ul className="mt-8 grid grid-cols-1 gap-3">

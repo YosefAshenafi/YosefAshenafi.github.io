@@ -1,6 +1,6 @@
 # Store
 
-Free apps for Windows and Android by Yosef Ashenafi, as a small website: a home page that lists the
+Free apps for Windows, Mac and Android by Yosef Ashenafi, as a small website: a home page that lists the
 apps, and one page per app with screenshots, a Download button and install steps.
 
 It is plain HTML and CSS, with no build step. It lives in the website's `public/store/` folder, so
@@ -11,17 +11,18 @@ Pushing the website publishes the store too.
 
 | Path | What it is |
 |---|---|
-| `index.html` | Home page: the app cards (with an All / Windows / Android filter) and "Why these apps" |
-| `apps/<app>/index.html` | An app's page (`apps/kise/`, `apps/notes/`, `apps/snap/`) |
-| `apps/<app>/icon.png`, screenshots | The app's icon and screenshots (WebP, `-light` and `-dark` pairs) |
-| `downloads/` | The files people download: zips for Windows apps, APKs for Android apps |
+| `index.html` | Home page: the app cards (with an All / Windows / Mac / Android filter) and "Why these apps" |
+| `apps/<app>/index.html` | An app's page (`apps/kise/`, `apps/jterm/`, `apps/glassnotes/`, `apps/notes/`, `apps/snap/`) |
+| `apps/<app>/icon.png`, screenshots | The app's icon and screenshots (WebP; `-light` and `-dark` pairs where the app has both) |
+| `downloads/` | The files people download: installers or zips for Windows, zips for Mac, APKs for Android |
 | `assets/style.css` | Shared styles; light and dark follow the visitor's system setting |
 | `assets/store.js` | Device hints (see below), the home page filter, and the offline cache |
 | `assets/logo.svg` | The store logo and favicon |
 
-Each page's `<body data-platform="windows|android|all">` tells `store.js` what the app runs on:
+Each page's `<body data-platform="windows|mac|android|all">` tells `store.js` what the app runs on:
 
 - **Windows app page**: phone visitors are told to send the page to their PC.
+- **Mac app page**: phone visitors are told to send the page to their Mac; PC visitors that it's a Mac app.
 - **Android app page**: on a PC it shows "open this page on your phone"; on an iPhone it points to the
   iPhone setup; on Android, tapping Download shows what to do next. A link ending in `?get=1` starts
   the download as soon as the page opens, which is handy in a video description.
@@ -35,6 +36,25 @@ Windows (Notes, Snap):
 2. Copy `dist\<App>-<version>.zip` into `downloads\` and delete the old zip.
 3. In `apps/<app>/index.html`, update the version, size, the Download link and the zip name in the
    install steps. On `index.html` and in `src/app/components/Store/index.tsx`, update the size.
+
+jterm (Windows):
+
+1. In the jterm repository, raise the version (see its CONTRIBUTING) and push a `vX.Y.Z` tag. Its
+   Release workflow builds the installers into a draft GitHub release; publish it.
+2. Download `jterm_<version>_x64-setup.exe` from the release into `downloads\` as
+   `jterm-<version>-setup.exe`, and delete the old one.
+3. Update `apps/jterm/index.html`, `index.html` and `src/app/components/Store/index.tsx` as above.
+
+Mac (Glass Notes):
+
+1. In the GlassNotes repository, raise `CFBundleShortVersionString` in `Resources/Info.plist` and push
+   a `vX.Y.Z` tag. Its Build workflow builds the app on a Mac and commits the zip to the `dist` branch.
+2. `git fetch origin dist`, then save `git show origin/dist:Glass-Notes-<version>.zip` into
+   `downloads\`, and delete the old zip.
+3. Update `apps/glassnotes/index.html`, `index.html` and `src/app/components/Store/index.tsx` as above.
+
+The Mac app is ad-hoc signed but not notarized, so its install steps include Privacy & Security ›
+Open Anyway. The GlassNotes repository is private: don't link to it from the Store.
 
 Android (Kise):
 

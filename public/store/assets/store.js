@@ -4,7 +4,7 @@ if ('serviceWorker' in navigator && location.protocol === 'https:') {
 }
 
 // Most visitors arrive from a phone (a link in a video). Each page says which platform its app is for
-// (<body data-platform="windows|android|all">), and the hints below fit the visitor's device.
+// (<body data-platform="windows|mac|android|all">), and the hints below fit the visitor's device.
 (() => {
   const ua = navigator.userAgent;
   const hint = (navigator.userAgentData && navigator.userAgentData.platform) || '';
@@ -12,6 +12,7 @@ if ('serviceWorker' in navigator && location.protocol === 'https:') {
     /Android/i.test(hint) || /Android/i.test(ua) ? 'android'
     : /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1) ? 'ios'
     : /Windows/i.test(hint) || /Windows NT/i.test(ua) ? 'windows'
+    : /macOS/i.test(hint) || /Macintosh|Mac OS X/.test(ua) ? 'mac'
     : 'desktop';
   const phone = device === 'android' || device === 'ios';
   const page = document.body.dataset.platform || 'all';
@@ -32,10 +33,16 @@ if ('serviceWorker' in navigator && location.protocol === 'https:') {
     } catch { /* the visitor closed the share sheet */ }
   };
   const shareLabel = navigator.share ? 'Send link to my PC' : 'Copy link';
+  const shareMacLabel = navigator.share ? 'Send link to my Mac' : 'Copy link';
 
   if (page === 'windows' && device !== 'windows') {
     if (phone) showBar('You are on a phone. This app installs on a Windows PC, so send this page to your computer and download it there.', shareLabel, share);
     else showBar('This app is for Windows 10 and Windows 11 PCs.');
+  }
+
+  if (page === 'mac' && device !== 'mac') {
+    if (phone) showBar('You are on a phone. This app installs on a Mac, so send this page to your Mac and download it there.', shareMacLabel, share);
+    else showBar('This app is for Macs with an Apple chip (M1 or newer).');
   }
 
   if (page === 'android') {
@@ -49,7 +56,10 @@ if ('serviceWorker' in navigator && location.protocol === 'https:') {
         setTimeout(() => { location.href = get.href; }, 600);
       }
     } else if (device === 'ios') {
-      showBar('This download is for Android phones. On an iPhone, Kise runs inside the free Expo Go app.', 'iPhone setup', () => { location.href = 'https://kise-iota.vercel.app/iphone.html'; });
+      // A page can offer its own iPhone route: <body data-ios-note="…" data-ios-url="…">.
+      const { iosNote, iosUrl } = document.body.dataset;
+      if (iosUrl) showBar('This download is for Android phones. ' + (iosNote || ''), 'iPhone setup', () => { location.href = iosUrl; });
+      else showBar('This download is for Android phones. ' + (iosNote || "There's no iPhone version yet."));
     } else {
       const onPc = document.getElementById('on-pc');
       if (onPc) {
@@ -65,12 +75,12 @@ if ('serviceWorker' in navigator && location.protocol === 'https:') {
   if (page === 'all' && phone) {
     showBar(
       device === 'android'
-        ? 'Android apps install right here on your phone. Windows apps install on a PC: send this page to your computer for those.'
-        : 'Windows apps install on a PC: send this page to your computer for those.',
+        ? 'Android apps install right here on your phone. Windows and Mac apps install on a computer: send this page to it for those.'
+        : 'Windows and Mac apps install on a computer: send this page to it for those.',
       shareLabel, share);
   }
 
-  // Home page: All / Windows / Android filter.
+  // Home page: All / Windows / Mac / Android filter.
   const filters = document.querySelector('.filters');
   if (filters) {
     const cards = Array.from(document.querySelectorAll('.grid .card'));
