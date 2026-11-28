@@ -71,7 +71,7 @@ export default function Hero() {
             </dl>
           </div>
 
-          <div className="flex justify-center pb-20 pt-6 lg:justify-end lg:pb-12 lg:pr-10 lg:pt-10">
+          <div className="flex justify-center pb-20 pt-6 lg:-translate-y-16 lg:justify-end lg:pb-12 lg:pr-10 lg:pt-10">
             <div className="hero-orb animate-portrait-in motion-reduce:animate-none">
               <span className="hero-orb-orbit" aria-hidden="true">
                 <i style={{ "--a": "20deg" } as React.CSSProperties} />
