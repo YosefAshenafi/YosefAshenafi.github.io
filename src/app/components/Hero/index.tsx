@@ -9,7 +9,7 @@ export default function Hero() {
         <span />
         <span />
       </div>
-      <div className="shell relative grid min-h-svh items-center gap-8 pt-28 sm:pt-32 lg:grid-cols-[minmax(0,1.05fr)_minmax(16rem,0.9fr)] lg:items-center lg:gap-6 lg:pb-0">
+      <div className="shell relative grid min-h-svh items-center gap-8 pt-28 sm:pt-32 lg:grid-cols-[minmax(0,1.05fr)_minmax(16rem,0.9fr)] lg:content-center lg:items-start lg:gap-6 lg:pb-0">
           <div className="flex flex-col pb-8 lg:py-16">
             <a
               href="/store/"
@@ -71,7 +71,7 @@ export default function Hero() {
             </dl>
           </div>
 
-          <div className="flex justify-center pb-20 pt-6 lg:-translate-y-16 lg:justify-end lg:pb-12 lg:pr-10 lg:pt-10">
+          <div className="flex justify-center pb-20 pt-6 lg:justify-end lg:pb-12 lg:pr-10 lg:pt-16">
             <div className="hero-orb animate-portrait-in motion-reduce:animate-none">
               <span className="hero-orb-orbit" aria-hidden="true">
                 <i style={{ "--a": "20deg" } as React.CSSProperties} />
