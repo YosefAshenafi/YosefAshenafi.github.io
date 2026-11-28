@@ -10,9 +10,9 @@ const inter = Inter({
 
 
 export const metadata: Metadata = {
-  title: "Yosef Ashenafi — Senior Software Engineer",
+  title: "Yosef Ashenafi | Senior Software Engineer",
   description:
-    "Tech lead and full-stack engineer based in Addis Ababa. Backends, web apps, and mobile — for teams shipping real products.",
+    "Tech lead and full-stack engineer based in Addis Ababa. Backends, web apps, and mobile for teams shipping real products.",
   keywords: [
     "Senior Software Engineer",
     "Tech Lead",
@@ -27,16 +27,16 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "en_US",
-    title: "Yosef Ashenafi — Senior Software Engineer",
+    title: "Yosef Ashenafi | Senior Software Engineer",
     description:
-      "Tech lead and full-stack engineer based in Addis Ababa. Backends, web apps, and mobile — for teams shipping real products.",
+      "Tech lead and full-stack engineer based in Addis Ababa. Backends, web apps, and mobile for teams shipping real products.",
     siteName: "Yosef Ashenafi",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Yosef Ashenafi — Senior Software Engineer",
+    title: "Yosef Ashenafi | Senior Software Engineer",
     description:
-      "Tech lead and full-stack engineer based in Addis Ababa. Backends, web apps, and mobile — for teams shipping real products.",
+      "Tech lead and full-stack engineer based in Addis Ababa. Backends, web apps, and mobile for teams shipping real products.",
   },
 };
 

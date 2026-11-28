@@ -28,7 +28,7 @@ export const profile = {
   portraitLight: "/portfolio/portrait-figure.webp",
   languages: "English, Amharic",
   intro:
-    "Tech lead and full-stack engineer based in Addis Ababa. Backends, web apps, and mobile — for teams shipping real products.",
+    "Tech lead and full-stack engineer based in Addis Ababa. Backends, web apps, and mobile for teams shipping real products.",
   about:
     "Four overlapping practices: backends and APIs, full-stack web, mobile, and technical leadership. I usually own one or two on a given engagement, with hands on the rest. Currently taking on contract work, full-time remote roles, and short-term advisory. Mornings in Addis (UTC+3), happy to overlap with US or EU teams.",
 };
@@ -109,7 +109,7 @@ export const projects: Project[] = [
     title: "BawsHuman",
     category: "Android",
     description:
-      "Mobile companion for the BawsHuman fitness platform. Custom workouts, programmed plans, exercise explorer, and a full training library — built for athletes and their coaches.",
+      "Mobile companion for the BawsHuman fitness platform. Custom workouts, programmed plans, exercise explorer, and a full training library, built for athletes and their coaches.",
     image: "/portfolio/bawshuman-mobile.webp",
     link: "https://play.google.com/store/apps/details?id=com.BawsHuman",
     tech: ["React Native", "Node.js"],
@@ -131,7 +131,7 @@ export const projects: Project[] = [
     title: "ZippyApp: Hiring Platform",
     category: "Web",
     description:
-      "The meeting place for hourly job seekers and employers. Fill out one application, apply to as many positions as you'd like — trusted by DQ, Dunkin', and major retail chains.",
+      "The meeting place for hourly job seekers and employers. Fill out one application, apply to as many positions as you'd like. Trusted by DQ, Dunkin', and major retail chains.",
     image: "/portfolio/zippyapp.webp",
     link: "https://zippyapp.com/home",
     tech: ["React", "Node", "MongoDB"],
@@ -164,7 +164,7 @@ export const projects: Project[] = [
     title: "VIP Taxi Dashboard",
     category: "Web · Dashboard",
     description:
-      "Fleet management platform for VIP Taxi. Live vehicle tracking, driver and customer records, route statuses, and annual revenue reporting — all denominated in Birr.",
+      "Fleet management platform for VIP Taxi. Live vehicle tracking, driver and customer records, route statuses, and annual revenue reporting, all denominated in Birr.",
     image: "/portfolio/viptaxi.webp",
     link: "http://viptaxi.sicsoutsourcing.com/",
     tech: ["React", ".NET", "PostgreSQL"],
@@ -208,7 +208,7 @@ export const projects: Project[] = [
     title: "Awesome Bible",
     category: "Web",
     description:
-      "Minimal, fast Bible reference web app for Awe and Reverence Inc. Verse lookup by reference, NASB scripture, shareable permalinks — distraction-free reading and study.",
+      "Minimal, fast Bible reference web app for Awe and Reverence Inc. Verse lookup by reference, NASB scripture, shareable permalinks. Distraction-free reading and study.",
     image: "/portfolio/awesomebible-web.webp",
     link: "https://awesome.bible/bible",
     tech: ["React", "Node.js"],
@@ -241,7 +241,7 @@ export const projects: Project[] = [
     title: "Contrarian MBA",
     category: "Web",
     description:
-      "Curated curriculum platform offering contrarian business education through books by practitioners — covering investing, startups, finance, and economic history.",
+      "Curated curriculum platform offering contrarian business education through books by practitioners, covering investing, startups, finance, and economic history.",
     image: "/portfolio/contrarian.webp",
     link: "https://www.contrarian.mba/",
     tech: ["React", "Next.js", "Sanity"],
@@ -252,7 +252,7 @@ export const projects: Project[] = [
     title: "HackToolkit",
     category: "Web · OSS",
     description:
-      "Open-source bootstrap toolkit and community for hackathon participants. Reusable APIs, code templates, and a project gallery — helping builders ship complete apps in 24 hours.",
+      "Open-source bootstrap toolkit and community for hackathon participants. Reusable APIs, code templates, and a project gallery, helping builders ship complete apps in 24 hours.",
     image: "/portfolio/hacktoolkit.webp",
     link: "https://www.hacktoolkit.com/",
     tech: ["React", "Node.js", "MongoDB"],
@@ -262,7 +262,7 @@ export const projects: Project[] = [
 
 export const experiences: ResumeItem[] = [
   {
-    period: "May 2026 — Present",
+    period: "May 2026 - Present",
     title: "Offshore Developer",
     org: "CloudX Inc.",
     location: "United States",
@@ -270,14 +270,14 @@ export const experiences: ResumeItem[] = [
       "Accounts payable SaaS for clients including Versace, ADTRAN, and Nestlé. Transaction documents, automated data entry, and reporting, in C#, Node.js, and Entity Framework.",
   },
   {
-    period: "Apr 2026 — Jun 2026",
+    period: "Apr 2026 - Jun 2026",
     title: "AI Systems Training Engineer",
     org: "Eaglepoint AI",
     description:
       "Three months of code datasets for AI training: step-by-step reasoning, tool use, and real development scenarios, using Claude and Cursor.",
   },
   {
-    period: "Jan 2026 — Apr 2026",
+    period: "Jan 2026 - Apr 2026",
     title: "Full Stack Engineer",
     org: "Whales Technology",
     location: "United Arab Emirates",
@@ -285,22 +285,22 @@ export const experiences: ResumeItem[] = [
       "Four months on Pairgap. Web features, the first production Android and iOS apps through publishing, and a beta waitlist for early users.",
   },
   {
-    period: "Dec 2023 — Jan 2026",
+    period: "Dec 2023 - Jan 2026",
     title: "Senior Software Engineer",
     org: "BawsHuman",
     location: "United States",
     description:
-      "Web and mobile for athletes, trainers, and clients. Profiles, the exercise library, and trainer–client workout tracking.",
+      "Web and mobile for athletes, trainers, and clients. Profiles, the exercise library, and trainer-client workout tracking.",
   },
   {
-    period: "Feb 2023 — Nov 2023",
+    period: "Feb 2023 - Nov 2023",
     title: "Senior Software Engineer",
     org: "GoodPeople",
     description:
       "Web app in React and Python. Shared design system, APIs, and interfaces built to WCAG 2 with the design team.",
   },
   {
-    period: "Nov 2020 — Jan 2023",
+    period: "Nov 2020 - Jan 2023",
     title: "Senior Software Engineer",
     org: "Talentral / ZippyApp",
     location: "United States",
@@ -308,15 +308,15 @@ export const experiences: ResumeItem[] = [
       "Features and fixes on the hiring platform, including a mobile-responsive admin tool.",
   },
   {
-    period: "Aug 2016 — Oct 2020",
+    period: "Aug 2016 - Oct 2020",
     title: "Tech Lead & Senior Software Developer",
     org: "SICS IT Outsourcing",
     location: "Addis Ababa",
     description:
-      "Four years with a team of 5–10 across mobile, web, and backend. Enterprise systems, including the African Union knowledge platform, plus ERP work on Odoo and ERPNext.",
+      "Four years with a team of 5-10 across mobile, web, and backend. Enterprise systems, including the African Union knowledge platform, plus ERP work on Odoo and ERPNext.",
   },
   {
-    period: "Sep 2013 — Jul 2016",
+    period: "Sep 2013 - Jul 2016",
     title: "Software Engineer",
     org: "Cybersoft Plc",
     location: "Addis Ababa",
@@ -327,20 +327,20 @@ export const experiences: ResumeItem[] = [
 
 export const education: ResumeItem[] = [
   {
-    period: "2019 — 2021",
+    period: "2019 - 2021",
     title: "M.A., Intercultural & Multicultural Studies",
     org: "Ethiopian Full Gospel Theological Seminary",
     description: "",
   },
   {
-    period: "2014 — 2017",
+    period: "2014 - 2017",
     title: "M.Sc., Computer & Information Sciences",
     org: "Addis Ababa University",
     description: "",
     mark: "/education/aau.webp",
   },
   {
-    period: "2010 — 2013",
+    period: "2010 - 2013",
     title: "B.Sc., Computer Science",
     org: "Addis Ababa University",
     description: "",

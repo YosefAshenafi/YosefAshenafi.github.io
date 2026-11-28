@@ -76,7 +76,7 @@ export default function Header() {
           <a
             href="#home"
             className="flex min-w-0 items-center gap-3"
-            aria-label="Yosef Ashenafi — home"
+            aria-label="Yosef Ashenafi, home"
             onClick={() => setOpen(false)}
           >
             <span

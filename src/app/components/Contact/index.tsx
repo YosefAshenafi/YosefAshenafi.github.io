@@ -250,7 +250,7 @@ export default function Contact() {
                   Message sent
                 </p>
                 <h3 className="mt-3 font-display text-3xl font-semibold text-ink">
-                  Thanks — I&apos;ll be in touch.
+                  Thanks! I&apos;ll be in touch.
                 </h3>
                 <p className="mt-3 max-w-sm text-sm leading-relaxed text-ink-muted">
                   Your note is in. If it&apos;s urgent, email {profile.email} directly.
