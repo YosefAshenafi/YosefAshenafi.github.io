@@ -23,7 +23,7 @@ export const profile = {
   github: "https://github.com/YosefAshenafi",
   githubJoined: "2014-05-19",
   telegram: "https://t.me/jossybuilds",
-  tiktok: "https://www.tiktok.com/@jossybuilds",
+  tiktok: "https://www.tiktok.com/@jossy_builds1",
   portrait: "/portfolio/portrait-figure.webp",
   portraitLight: "/portfolio/portrait-figure.webp",
   languages: "English, Amharic",

@@ -25,7 +25,7 @@ const channels = [
     name: "TikTok",
     icon: TikTokIcon,
     color: "text-white",
-    figure: "@jossybuilds",
+    figure: "@jossy_builds1",
     detail: "Short clips of a build while it is still in progress.",
     href: profile.tiktok,
     action: "Watch on TikTok",
