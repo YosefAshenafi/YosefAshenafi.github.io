@@ -89,7 +89,7 @@ export const projects: Project[] = [
     description:
       "A calm, private place to save the links you want to come back to. Share from any app, organize with groups and tags, and keep the library on your device. Optional Telegram sync is encrypted before it leaves the phone. The name Yaz is Amharic for “hold it.”",
     image: "/portfolio/yaz.webp",
-    link: "https://play.google.com/store/apps/details?id=com.yaz.app&hl=en_CA",
+    link: "https://play.google.com/store/apps/details?id=com.yaz.app",
     tech: ["Android"],
     result: "2026 · Google Play",
     featured: true,
@@ -341,7 +341,7 @@ export const projects: Project[] = [
     description:
       "Co-buying and investing app. Calculate your buying power and monthly payment, solo or with co-buyers.",
     image: "/portfolio/pairgap.webp",
-    link: "https://play.google.com/store/search?q=pairgap&c=apps&hl=en_CA",
+    link: "https://play.google.com/store/apps/details?id=com.pairgap",
     tech: ["Android"],
     result: "2026 · Google Play",
     highlights: [
