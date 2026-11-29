@@ -15,7 +15,8 @@ const resources = [
   { label: "Download CV", href: profile.cvUrl, external: true },
 ];
 
-export default function Footer() {
+/** `home` is "" on the home page and "/" on other pages, so "#work" becomes "/#work". */
+export default function Footer({ home = "" }: { home?: string }) {
   const year = new Date().getFullYear();
 
   return (
@@ -23,7 +24,7 @@ export default function Footer() {
       <div className="shell py-14">
         <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
           <div className="max-w-xs">
-            <a href="#home" className="inline-flex items-center gap-3">
+            <a href={`${home}#home`} className="inline-flex items-center gap-3">
               <span className="grid h-10 w-10 place-items-center rounded-2xl bg-on-band font-display text-lg font-bold text-band">
                 Y
               </span>
@@ -76,7 +77,7 @@ export default function Footer() {
               {navigation.map((link) => (
                 <li key={link.label}>
                   <a
-                    href={link.href}
+                    href={link.href.startsWith("#") ? `${home}${link.href}` : link.href}
                     className="inline-flex min-h-11 items-center text-sm text-on-band/85 transition-colors hover:text-on-band"
                   >
                     {link.label}
@@ -94,7 +95,7 @@ export default function Footer() {
               {resources.map((link) => (
                 <li key={link.label}>
                   <a
-                    href={link.href}
+                    href={link.href.startsWith("#") ? `${home}${link.href}` : link.href}
                     {...(link.external
                       ? { target: "_blank", rel: "noopener noreferrer" }
                       : {})}

@@ -1,6 +1,7 @@
 import Image from "next/image";
-import { ArrowUpRight } from "@/components/Icons";
+import { ArrowRight, ArrowUpRight } from "@/components/Icons";
 import { projects } from "@/data";
+import { projectHref } from "@/lib/projects";
 import SectionHeading from "../SectionHeading";
 
 function BrowserFrame({
@@ -45,7 +46,7 @@ export default function Projects() {
         <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
           <SectionHeading eyebrow="Selected work" title="Recent ships">
             20+ products across web, mobile, dashboards, and fintech.
-            Open the ones that are public.
+            Open any of them for the details.
           </SectionHeading>
           <a href="#contact" className="btn-outline shrink-0 self-start sm:self-auto">
             Start a project
@@ -55,16 +56,9 @@ export default function Projects() {
 
         <article className="reveal mt-12">
           <a
-            href={spotlight.link ?? "#contact"}
-            {...(spotlight.link
-              ? { target: "_blank", rel: "noopener noreferrer" }
-              : {})}
+            href={projectHref(spotlight)}
             className="group grid overflow-hidden rounded-[1.75rem] border border-line bg-paper shadow-soft transition duration-300 hover:shadow-lift lg:grid-cols-2"
-            aria-label={
-              spotlight.link
-                ? `View ${spotlight.title}`
-                : `Ask about ${spotlight.title}`
-            }
+            aria-label={`See ${spotlight.title}`}
           >
             <div className="relative flex min-h-[280px] items-center justify-center bg-brand-tint sm:min-h-[360px] lg:min-h-[520px]">
               {spotlight.image ? (
@@ -111,12 +105,8 @@ export default function Projects() {
                 ))}
               </div>
               <span className="mt-8 inline-flex items-center gap-2 text-sm font-semibold text-ink">
-                {spotlight.link?.includes("play.google.com")
-                  ? "View on Google Play"
-                  : spotlight.link
-                    ? "View project"
-                    : "Ask about this work"}
-                <ArrowUpRight className="h-4 w-4 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                See the project
+                <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" />
               </span>
             </div>
           </a>
@@ -130,14 +120,9 @@ export default function Projects() {
               style={{ ["--reveal-delay" as string]: `${(index % 2) * 60}ms` }}
             >
               <a
-                href={project.link ?? "#contact"}
-                {...(project.link
-                  ? { target: "_blank", rel: "noopener noreferrer" }
-                  : {})}
+                href={projectHref(project)}
                 className="group block rounded-3xl focus-visible:outline-none"
-                aria-label={
-                  project.link ? `View ${project.title}` : `Ask about ${project.title}`
-                }
+                aria-label={`See ${project.title}: ${project.category}`}
               >
                 <BrowserFrame src={project.image} alt="" />
                 <div className="mt-5 flex items-start justify-between gap-4 px-1">
@@ -149,7 +134,7 @@ export default function Projects() {
                     <p className="mt-1 text-xs text-ink-faint">{project.result}</p>
                   </div>
                   <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-line bg-paper text-ink transition-colors group-hover:border-brand-fill group-hover:bg-brand-fill group-hover:text-on-brand">
-                    <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
                   </span>
                 </div>
               </a>

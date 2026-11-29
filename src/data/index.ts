@@ -83,6 +83,7 @@ export const services: Service[] = [
 export const projects: Project[] = [
   {
     id: 19,
+    slug: "yaz",
     title: "Yaz",
     category: "Mobile",
     description:
@@ -92,9 +93,16 @@ export const projects: Project[] = [
     tech: ["Android"],
     result: "2026 · Google Play",
     featured: true,
+    highlights: [
+      { title: "Save from any app", body: "Share a link from any app on your phone and it lands in Yaz." },
+      { title: "Groups and tags", body: "Organize what you save the way you think about it." },
+      { title: "Stays on your device", body: "The library is kept on the phone, not on a server." },
+      { title: "Encrypted sync, if you want it", body: "Optional Telegram sync is encrypted before anything leaves the phone." },
+    ],
   },
   {
     id: 21,
+    slug: "yegna-erp",
     title: "Yegna ERP",
     category: "Web · Enterprise",
     description:
@@ -102,9 +110,17 @@ export const projects: Project[] = [
     image: "/portfolio/yegnaerp.webp",
     tech: ["React", "FastAPI", "PostgreSQL"],
     result: "2026 · In development",
+    highlights: [
+      { title: "Three languages, one calendar", body: "Amharic, Afaan Oromoo and English, on the Ethiopian calendar." },
+      { title: "HR and payroll", body: "Built around Ethiopian tax and labour law." },
+      { title: "Accounting, stock and sales", body: "Peachtree-style accounting, stock, point of sale and CRM." },
+      { title: "E-invoicing", body: "Invoices go to the Ministry of Revenues." },
+      { title: "Sold as modules", body: "Each company buys the package of modules it needs." },
+    ],
   },
   {
     id: 22,
+    slug: "erp-lite",
     title: "ERP Lite",
     category: "Web · Enterprise",
     description:
@@ -112,9 +128,17 @@ export const projects: Project[] = [
     image: "/portfolio/erplite.webp",
     tech: ["ERPNext", "FastAPI", "React"],
     result: "2026 · In development",
+    highlights: [
+      { title: "Run as a service", body: "Built on ERPNext and hosted for each merchant." },
+      { title: "One site per merchant", body: "Every merchant gets its own site and database with the modules of its package." },
+      { title: "Selling, stock and finance", body: "Peachtree-style finance next to selling and stock." },
+      { title: "HR and payroll for Ethiopia", body: "Set up for Ethiopian rules out of the box." },
+      { title: "E-invoicing", body: "Every sale is registered with the Ministry of Revenues." },
+    ],
   },
   {
     id: 2,
+    slug: "bawshuman-web",
     title: "BawsHuman: Health Platform",
     category: "Web",
     description:
@@ -123,9 +147,16 @@ export const projects: Project[] = [
     link: "https://bawshuman.com/",
     tech: ["React", "Node", "PostgreSQL"],
     result: "2023 · Senior Engineer",
+    highlights: [
+      { title: "Practitioner dashboards", body: "One place for coaches to see their clients and sessions." },
+      { title: "Client tracking", body: "Follow each client's progress over time." },
+      { title: "Session analytics", body: "Numbers on every session, not just a log." },
+      { title: "Plan management", body: "Build and manage the plans clients follow." },
+    ],
   },
   {
     id: 3,
+    slug: "bawshuman-android",
     title: "BawsHuman",
     category: "Android",
     description:
@@ -134,9 +165,16 @@ export const projects: Project[] = [
     link: "https://play.google.com/store/apps/details?id=com.BawsHuman",
     tech: ["React Native", "Node.js"],
     result: "2023 · Google Play",
+    highlights: [
+      { title: "Custom workouts", body: "Build your own sessions." },
+      { title: "Programmed plans", body: "Follow plans set by a coach." },
+      { title: "Exercise explorer", body: "Browse and search a full training library." },
+      { title: "For athletes and coaches", body: "Made for both sides of the training relationship." },
+    ],
   },
   {
     id: 20,
+    slug: "bawshuman-ios",
     title: "BawsHuman",
     category: "iOS",
     description:
@@ -145,9 +183,16 @@ export const projects: Project[] = [
     link: "https://apps.apple.com/us/app/bawshuman/id6499568476",
     tech: ["iOS"],
     result: "2023 · App Store",
+    highlights: [
+      { title: "Workouts", body: "Log and follow your training." },
+      { title: "Meals and sleep", body: "Track what you eat and how you rest." },
+      { title: "Progress", body: "See how it all adds up over time." },
+      { title: "For athletes, trainers and coaches", body: "Made for the people training and the people coaching." },
+    ],
   },
   {
     id: 4,
+    slug: "zippyapp",
     title: "ZippyApp: Hiring Platform",
     category: "Web",
     description:
@@ -156,9 +201,15 @@ export const projects: Project[] = [
     link: "https://zippyapp.com/home",
     tech: ["React", "Node", "MongoDB"],
     result: "2021 · Senior Engineer",
+    highlights: [
+      { title: "One application", body: "Fill it out once, apply to as many positions as you like." },
+      { title: "Made for hourly work", body: "Where hourly job seekers and employers meet." },
+      { title: "Trusted by big names", body: "Used by DQ, Dunkin' and major retail chains." },
+    ],
   },
   {
     id: 5,
+    slug: "ethio-axion",
     title: "Ethio Axion",
     category: "Web · FinTech",
     description:
@@ -167,9 +218,15 @@ export const projects: Project[] = [
     link: "https://ethioaxion.com",
     tech: ["React", "Django", "PostgreSQL"],
     result: "2023 · Full-stack",
+    highlights: [
+      { title: "Invest in Ethiopian companies", body: "Buy into the companies growing the country's economy." },
+      { title: "Follow the market", body: "Track movements on the Ethio Stock Market." },
+      { title: "A first for Ethiopia", body: "The country's first comprehensive stock trading platform." },
+    ],
   },
   {
     id: 6,
+    slug: "expensesmart",
     title: "APSmart · ExpenseSmart",
     category: "Web · Enterprise",
     description:
@@ -178,9 +235,16 @@ export const projects: Project[] = [
     link: "https://apsmartnextgen.com/",
     tech: ["React", ".NET", "PostgreSQL"],
     result: "2024 · Senior Engineer",
+    highlights: [
+      { title: "Category setup", body: "Configure expense categories for the whole company." },
+      { title: "GL code mapping", body: "Every category maps to the right general ledger code." },
+      { title: "Allowance limits", body: "Set limits per employee type." },
+      { title: "Receipt rules", body: "Require receipts where policy says so." },
+    ],
   },
   {
     id: 7,
+    slug: "vip-taxi",
     title: "VIP Taxi Dashboard",
     category: "Web · Dashboard",
     description:
@@ -189,9 +253,16 @@ export const projects: Project[] = [
     link: "http://viptaxi.sicsoutsourcing.com/",
     tech: ["React", ".NET", "PostgreSQL"],
     result: "2021 · Full-stack",
+    highlights: [
+      { title: "Live tracking", body: "See every vehicle in the fleet as it moves." },
+      { title: "Drivers and customers", body: "Records for everyone who drives and rides." },
+      { title: "Route status", body: "Know where each trip stands." },
+      { title: "Revenue in Birr", body: "Annual revenue reporting in the local currency." },
+    ],
   },
   {
     id: 8,
+    slug: "african-union-kmp",
     title: "African Union KMP",
     category: "Web · Gov",
     description:
@@ -200,9 +271,15 @@ export const projects: Project[] = [
     link: "https://aukmp.sicsoutsourcing.com/",
     tech: ["React", "Django", "PostgreSQL"],
     result: "2023 · Full-stack",
+    highlights: [
+      { title: "Resource library", body: "Research and documents on Gender, Women, Peace and Security." },
+      { title: "News and events", body: "What the department is doing and what is coming up." },
+      { title: "For the African Union", body: "Built for the Political Affairs, Peace and Security Department." },
+    ],
   },
   {
     id: 10,
+    slug: "misseso",
     title: "Misseso",
     category: "Web · Real Estate",
     description:
@@ -211,9 +288,15 @@ export const projects: Project[] = [
     link: "https://misesso.com/",
     tech: ["React", "Django", "PostgreSQL"],
     result: "2022 · Full-stack",
+    highlights: [
+      { title: "Buy or rent", body: "For sale, monthly rentals and daily rentals in one place." },
+      { title: "Advanced search", body: "Filters that narrow thousands of listings fast." },
+      { title: "Multi-language", body: "Browse in the language you are most at home in." },
+    ],
   },
   {
     id: 11,
+    slug: "marathon-balezaf",
     title: "Marathon & Balezaf Breweries",
     category: "Web · Dashboard",
     description:
@@ -222,9 +305,16 @@ export const projects: Project[] = [
     link: "https://marathon.sicsoutsourcing.com/Main/Login",
     tech: ["React", ".NET", "PostgreSQL"],
     result: "2022 · Full-stack",
+    highlights: [
+      { title: "Live outlet list", body: "Every outlet and its status in real time." },
+      { title: "Agent assignment", body: "Put the right field agent on each outlet." },
+      { title: "Approval workflows", body: "Back-office teams approve changes in one flow." },
+      { title: "Field reporting", body: "Reports from the field land where they are needed." },
+    ],
   },
   {
     id: 12,
+    slug: "awesome-bible",
     title: "Awesome Bible",
     category: "Web",
     description:
@@ -233,9 +323,19 @@ export const projects: Project[] = [
     link: "https://awesome.bible/bible",
     tech: ["React", "Node.js"],
     result: "2023 · Full-stack",
+    highlights: [
+      { title: "Look up by reference", body: "Type a reference, get the verse." },
+      { title: "NASB scripture", body: "The New American Standard Bible text." },
+      { title: "Shareable links", body: "Every passage has a permalink you can send." },
+      { title: "Nothing in the way", body: "Distraction-free reading and study." },
+    ],
+    shots: [
+      { src: "/portfolio/awesomebible-mobile.png", caption: "On a phone", kind: "phone" },
+    ],
   },
   {
     id: 14,
+    slug: "pairgap-android",
     title: "Pairgap",
     category: "Android",
     description:
@@ -244,9 +344,15 @@ export const projects: Project[] = [
     link: "https://play.google.com/store/search?q=pairgap&c=apps&hl=en_CA",
     tech: ["Android"],
     result: "2026 · Google Play",
+    highlights: [
+      { title: "Buying power", body: "See how much you can afford." },
+      { title: "Monthly payment", body: "Know what the payment looks like before you commit." },
+      { title: "Solo or together", body: "Run the numbers alone or with co-buyers." },
+    ],
   },
   {
     id: 15,
+    slug: "pairgap-ios",
     title: "Pairgap",
     category: "iOS",
     description:
@@ -255,9 +361,15 @@ export const projects: Project[] = [
     link: "https://apps.apple.com/us/app/pairgap/id6755288619",
     tech: ["iOS"],
     result: "2026 · App Store",
+    highlights: [
+      { title: "Buying power", body: "See how much you can afford." },
+      { title: "Readiness Score", body: "Check how ready you are to buy." },
+      { title: "Find a match", body: "Build a profile for potential co-buyers." },
+    ],
   },
   {
     id: 16,
+    slug: "contrarian-mba",
     title: "Contrarian MBA",
     category: "Web",
     description:
@@ -266,9 +378,14 @@ export const projects: Project[] = [
     link: "https://www.contrarian.mba/",
     tech: ["React", "Next.js", "Sanity"],
     result: "2022 · Full-stack",
+    highlights: [
+      { title: "A curated curriculum", body: "Business education through books by practitioners." },
+      { title: "Wide ground", body: "Investing, startups, finance and economic history." },
+    ],
   },
   {
     id: 18,
+    slug: "hacktoolkit",
     title: "HackToolkit",
     category: "Web · OSS",
     description:
@@ -277,6 +394,12 @@ export const projects: Project[] = [
     link: "https://www.hacktoolkit.com/",
     tech: ["React", "Node.js", "MongoDB"],
     result: "2021 · Full-stack",
+    highlights: [
+      { title: "Reusable APIs", body: "Skip the plumbing every hackathon project needs." },
+      { title: "Code templates", body: "Start from something that already runs." },
+      { title: "Project gallery", body: "See what other builders shipped." },
+      { title: "Open source", body: "A toolkit and a community, free to use." },
+    ],
   },
 ];
 

@@ -12,7 +12,8 @@ const navItems = [
   { label: "Contact", href: "#contact" },
 ];
 
-export default function Header() {
+/** `home` is "" on the home page and "/" on other pages, so "#work" becomes "/#work". */
+export default function Header({ home = "" }: { home?: string }) {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState("");
@@ -74,7 +75,7 @@ export default function Header() {
       <div className="shell">
         <div className="flex h-[4.5rem] items-center justify-between gap-4">
           <a
-            href="#home"
+            href={`${home}#home`}
             className="flex min-w-0 items-center gap-3"
             aria-label="Yosef Ashenafi, home"
             onClick={() => setOpen(false)}
@@ -112,7 +113,7 @@ export default function Header() {
               return (
                 <a
                   key={item.href}
-                  href={item.href}
+                  href={`${home}${item.href}`}
                   aria-current={isActive ? "true" : undefined}
                   className={`text-sm font-medium transition-colors ${
                     onHero
@@ -131,7 +132,7 @@ export default function Header() {
           </nav>
 
           <div className="flex items-center gap-2">
-            <a href="#contact" className="btn-primary hidden sm:inline-flex">
+            <a href={`${home}#contact`} className="btn-primary hidden sm:inline-flex">
               Let&apos;s talk
             </a>
             <button
@@ -166,7 +167,7 @@ export default function Header() {
           {navItems.map((item) => (
             <a
               key={item.href}
-              href={item.href}
+              href={`${home}${item.href}`}
               onClick={() => setOpen(false)}
               className="flex min-h-12 items-center border-b border-line text-base font-medium text-ink last:border-0"
             >
@@ -174,7 +175,7 @@ export default function Header() {
             </a>
           ))}
           <a
-            href="#contact"
+            href={`${home}#contact`}
             onClick={() => setOpen(false)}
             className="btn-primary my-4 sm:hidden"
           >

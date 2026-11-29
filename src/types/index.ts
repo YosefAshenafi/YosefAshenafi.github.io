@@ -5,8 +5,22 @@ export interface Service {
   points: string[];
 }
 
+export interface ProjectHighlight {
+  title: string;
+  body: string;
+}
+
+export interface ProjectShot {
+  src: string;
+  caption: string;
+  /** "phone" for a tall mobile screen, "web" for a wide browser screen. */
+  kind: "phone" | "web";
+}
+
 export interface Project {
   id: number;
+  /** The project's page lives at /work/<slug>/. */
+  slug: string;
   title: string;
   category: string;
   description: string;
@@ -15,6 +29,10 @@ export interface Project {
   tech: string[];
   result: string;
   featured?: boolean;
+  /** Feature list on the project page. */
+  highlights: ProjectHighlight[];
+  /** More screens shown after the main image on the project page. */
+  shots?: ProjectShot[];
 }
 
 export interface Testimonial {

@@ -10,6 +10,8 @@ const inter = Inter({
 
 
 export const metadata: Metadata = {
+  // Share previews of project pages need full image URLs.
+  metadataBase: new URL("https://yosefashenafi.github.io"),
   title: "Yosef Ashenafi | Senior Software Engineer",
   description:
     "Tech lead and full-stack engineer based in Addis Ababa. Backends, web apps, and mobile for teams shipping real products.",
