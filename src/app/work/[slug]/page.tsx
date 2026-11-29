@@ -4,7 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowRight, ArrowUpRight, CheckIcon } from "@/components/Icons";
 import { profile, projects } from "@/data";
-import type { Project, ProjectShot } from "@/types";
+import type { Project } from "@/types";
 import {
   availabilityOf,
   factsOf,
@@ -18,6 +18,7 @@ import {
 import Header from "../../components/Header";
 import Footer from "../../components/Footer";
 import SiteShell from "../../components/SiteShell";
+import Gallery from "./Gallery";
 
 // Every project page is written out at build time (the site is a static export).
 export const dynamicParams = false;
@@ -63,52 +64,6 @@ function AppIcon({ project, size = "lg" }: { project: Project; size?: "lg" | "sm
     >
       {letter}
     </span>
-  );
-}
-
-function Screen({ shot, alt, priority }: { shot: ProjectShot; alt: string; priority?: boolean }) {
-  if (shot.kind === "phone") {
-    return (
-      <figure className="w-[210px] shrink-0 snap-start sm:w-[240px]">
-        <div className="relative aspect-[9/19.5] overflow-hidden rounded-[2rem] border-[6px] border-[#1d2129] bg-brand-tint shadow-lift">
-          <Image
-            src={shot.src}
-            alt={alt}
-            fill
-            priority={priority}
-            sizes="240px"
-            className="object-cover object-top"
-          />
-        </div>
-        <figcaption className="mt-3 text-center text-xs font-medium text-ink-muted">
-          {shot.caption}
-        </figcaption>
-      </figure>
-    );
-  }
-  return (
-    <figure className="w-[min(86vw,760px)] shrink-0 snap-start">
-      <div className="rounded-[1.35rem] border border-line bg-cream p-2.5 shadow-soft sm:p-3">
-        <div className="mb-2.5 flex items-center gap-1.5 px-1.5" aria-hidden="true">
-          <span className="h-2 w-2 rounded-full bg-[#E7C8C4]" />
-          <span className="h-2 w-2 rounded-full bg-[#E7DDB8]" />
-          <span className="h-2 w-2 rounded-full bg-[#C9D4E8]" />
-        </div>
-        <div className="relative aspect-[16/10] overflow-hidden rounded-xl bg-brand-tint">
-          <Image
-            src={shot.src}
-            alt={alt}
-            fill
-            priority={priority}
-            sizes="(max-width: 860px) 86vw, 760px"
-            className="object-contain object-top"
-          />
-        </div>
-      </div>
-      <figcaption className="mt-3 text-center text-xs font-medium text-ink-muted">
-        {shot.caption}
-      </figcaption>
-    </figure>
   );
 }
 
@@ -252,16 +207,7 @@ export default async function ProjectPage({ params }: Params) {
               </h2>
             </div>
             <div className="shell">
-              <div className="-mx-5 mt-5 flex snap-x snap-mandatory items-start gap-5 overflow-x-auto [scrollbar-color:rgb(var(--line))_transparent] [scrollbar-width:thin] scroll-px-5 px-5 pb-4 sm:-mx-6 sm:scroll-px-6 sm:px-6 lg:-mx-8 lg:scroll-px-8 lg:px-8">
-                {screens.map((shot, index) => (
-                  <Screen
-                    key={shot.src}
-                    shot={shot}
-                    alt={`${project.title}: ${shot.caption}`}
-                    priority={index === 0}
-                  />
-                ))}
-              </div>
+              <Gallery shots={screens} title={project.title} />
             </div>
           </section>
         ) : null}
