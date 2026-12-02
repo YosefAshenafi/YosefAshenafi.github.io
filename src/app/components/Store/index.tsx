@@ -14,6 +14,13 @@ const apps = [
     meta: "Android · 54 MB",
   },
   {
+    name: "Reader",
+    blurb: "PDF, Word, Excel and PowerPoint in one app, light or dark.",
+    icon: "/store/apps/reader/icon.png",
+    href: "/store/apps/reader/",
+    meta: "Windows · 123 MB",
+  },
+  {
     name: "jterm",
     blurb: "A fast terminal with split panes, a file tree, editor and Git.",
     icon: "/store/apps/jterm/icon.png",
