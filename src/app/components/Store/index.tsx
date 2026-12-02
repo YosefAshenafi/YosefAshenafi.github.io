@@ -35,17 +35,17 @@ const apps = [
     meta: "Mac · 2.3 MB",
   },
   {
-    name: "Notes",
+    name: "JNotes",
     blurb: "Folders, checklists, see-through mode, and a floating circle.",
-    icon: "/store/apps/notes/icon.png",
-    href: "/store/apps/notes/",
-    meta: "Windows · 38 KB",
+    icon: "/store/apps/jnotes/icon.png",
+    href: "/store/apps/jnotes/",
+    meta: "Windows · 40 KB",
   },
   {
-    name: "Snap",
+    name: "JSnap",
     blurb: "Freeze the screen, select, draw arrows, done. One shortcut.",
-    icon: "/store/apps/snap/icon.png",
-    href: "/store/apps/snap/",
+    icon: "/store/apps/jsnap/icon.png",
+    href: "/store/apps/jsnap/",
     meta: "Windows · 35 KB",
   },
 ];
@@ -107,7 +107,7 @@ export default function Store() {
             </div>
 
             <div className="relative pb-14 pr-[16%]">
-              <a href="/store/apps/notes/" className="group relative block" aria-label="See Notes in the Store">
+              <a href="/store/apps/jnotes/" className="group relative block" aria-label="See JNotes in the Store">
                 <div className="overflow-hidden rounded-2xl border border-white/10 bg-[#1f1f1f] shadow-[0_30px_80px_-20px_rgba(0,0,0,0.7)] transition duration-300 group-hover:-translate-y-1">
                   <div className="flex h-8 items-center justify-end gap-4 border-b border-white/5 px-4 text-white/40" aria-hidden="true">
                     <span className="h-px w-2.5 bg-current" />
@@ -115,8 +115,8 @@ export default function Store() {
                     <span className="relative h-2.5 w-2.5 before:absolute before:left-1/2 before:top-0 before:h-full before:w-px before:-translate-x-1/2 before:rotate-45 before:bg-current after:absolute after:left-1/2 after:top-0 after:h-full after:w-px after:-translate-x-1/2 after:-rotate-45 after:bg-current" />
                   </div>
                   <Image
-                    src="/store/apps/notes/screen-dark.webp"
-                    alt="Notes for Windows, showing a folder of notes and a checklist"
+                    src="/store/apps/jnotes/screen-dark.webp"
+                    alt="JNotes for Windows, showing a folder of notes and a checklist"
                     width={1400}
                     height={875}
                     sizes="(max-width: 1024px) 85vw, 560px"
@@ -124,8 +124,8 @@ export default function Store() {
                   />
                 </div>
                 <span className="absolute -bottom-4 left-6 inline-flex items-center gap-2 rounded-full border border-line bg-paper px-4 py-2 text-sm font-medium text-ink shadow-lift">
-                  <Image src="/store/apps/notes/icon.png" alt="" width={20} height={20} className="h-5 w-5" />
-                  Notes for Windows
+                  <Image src="/store/apps/jnotes/icon.png" alt="" width={20} height={20} className="h-5 w-5" />
+                  JNotes for Windows
                   <ArrowUpRight className="h-3.5 w-3.5 text-ink-faint" />
                 </span>
               </a>

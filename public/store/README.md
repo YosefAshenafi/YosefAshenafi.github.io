@@ -12,7 +12,7 @@ Pushing the website publishes the store too.
 | Path | What it is |
 |---|---|
 | `index.html` | Home page: the app cards (with an All / Windows / Mac / Android filter) and "Why these apps" |
-| `apps/<app>/index.html` | An app's page (`apps/kise/`, `apps/jreader/`, `apps/jterm/`, `apps/glassnotes/`, `apps/notes/`, `apps/snap/`) |
+| `apps/<app>/index.html` | An app's page (`apps/kise/`, `apps/jreader/`, `apps/jterm/`, `apps/glassnotes/`, `apps/jnotes/`, `apps/jsnap/`) |
 | `apps/<app>/icon.png`, screenshots | The app's icon and screenshots (WebP; `-light` and `-dark` pairs where the app has both) |
 | `downloads/` | The files people download: installers or zips for Windows, zips for Mac, APKs for Android |
 | `assets/style.css` | Shared styles; light and dark follow the visitor's system setting |
@@ -30,7 +30,7 @@ Each page's `<body data-platform="windows|mac|android|all">` tells `store.js` wh
 
 ## Release a new version of an app
 
-Windows (Notes, Snap):
+Windows (JNotes, JSnap):
 
 1. In the app's repository, raise `$version` in `build.ps1` and run it.
 2. Copy `dist\<App>-<version>.zip` into `downloads\` and delete the old zip.
@@ -92,7 +92,7 @@ branch (it needs the `FAIR_STORE_PASSWORD` and `FAIR_KEY_PASSWORD` secrets). To 
 
 ## Add a new app
 
-1. Copy `apps/snap/` (Windows) or `apps/kise/` (Android) to `apps/<new-app>/`, then replace the icon,
+1. Copy `apps/jsnap/` (Windows) or `apps/kise/` (Android) to `apps/<new-app>/`, then replace the icon,
    screenshots and text.
 2. Put the app's zip or APK in `downloads/`.
 3. On `index.html`, add a card for it (copy an existing `<a class="card">` and set its
