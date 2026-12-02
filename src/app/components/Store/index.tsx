@@ -53,7 +53,7 @@ const apps = [
     blurb: "A fast AI browser with profiles, vertical tabs and Claude in a Chat panel.",
     icon: "/store/apps/jbrowser/icon.png",
     href: "/store/apps/jbrowser/",
-    meta: "Windows · 480 KB",
+    meta: "Windows · 482 KB",
   },
 ];
 
