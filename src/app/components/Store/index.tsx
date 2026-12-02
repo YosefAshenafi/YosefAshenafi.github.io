@@ -14,10 +14,10 @@ const apps = [
     meta: "Android · 54 MB",
   },
   {
-    name: "Reader",
+    name: "JReader",
     blurb: "PDF, Word, Excel and PowerPoint in one app, light or dark.",
-    icon: "/store/apps/reader/icon.png",
-    href: "/store/apps/reader/",
+    icon: "/store/apps/jreader/icon.png",
+    href: "/store/apps/jreader/",
     meta: "Windows · 123 MB",
   },
   {

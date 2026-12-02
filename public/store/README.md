@@ -12,7 +12,7 @@ Pushing the website publishes the store too.
 | Path | What it is |
 |---|---|
 | `index.html` | Home page: the app cards (with an All / Windows / Mac / Android filter) and "Why these apps" |
-| `apps/<app>/index.html` | An app's page (`apps/kise/`, `apps/reader/`, `apps/jterm/`, `apps/glassnotes/`, `apps/notes/`, `apps/snap/`) |
+| `apps/<app>/index.html` | An app's page (`apps/kise/`, `apps/jreader/`, `apps/jterm/`, `apps/glassnotes/`, `apps/notes/`, `apps/snap/`) |
 | `apps/<app>/icon.png`, screenshots | The app's icon and screenshots (WebP; `-light` and `-dark` pairs where the app has both) |
 | `downloads/` | The files people download: installers or zips for Windows, zips for Mac, APKs for Android |
 | `assets/style.css` | Shared styles; light and dark follow the visitor's system setting |
@@ -45,16 +45,16 @@ jterm (Windows):
    `jterm-<version>-setup.exe`, and delete the old one.
 3. Update `apps/jterm/index.html`, `index.html` and `src/app/components/Store/index.tsx` as above.
 
-Reader (Windows):
+JReader (Windows):
 
 The installer is over 100 MB, more than GitHub allows in a repository, so it is not in `downloads\`.
-It is attached to a release of this website's repository, tagged `reader-<version>`.
+It is attached to a release of this website's repository, tagged `jreader-<version>`.
 
 1. In the windows-reader folder, raise `version` in `package.json` and run `npm run dist:signed` (or
-   `npm run dist` for an unsigned build). The installer is `out\Reader-Setup-<version>.exe`.
+   `npm run dist` for an unsigned build). The installer is `out\JReader-Setup-<version>.exe`.
 2. On GitHub, in this repository, open **Releases > Draft a new release**, make the tag
-   `reader-<version>`, attach the installer, and publish.
-3. In `apps/reader/index.html`, update the version, size, the Download link and the file name in the
+   `jreader-<version>`, attach the installer, and publish.
+3. In `apps/jreader/index.html`, update the version, size, the Download link and the file name in the
    install steps. On `index.html` and in `src/app/components/Store/index.tsx`, update the size.
 
 Mac (Glass Notes):
