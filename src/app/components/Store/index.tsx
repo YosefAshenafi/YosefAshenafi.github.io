@@ -48,6 +48,13 @@ const apps = [
     href: "/store/apps/jsnap/",
     meta: "Windows · 35 KB",
   },
+  {
+    name: "JBrowser",
+    blurb: "A fast AI browser with profiles, vertical tabs and Claude in a Chat panel.",
+    icon: "/store/apps/jbrowser/icon.png",
+    href: "/store/apps/jbrowser/",
+    meta: "Windows · 318 KB",
+  },
 ];
 
 export default function Store() {
