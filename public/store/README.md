@@ -37,6 +37,10 @@ Windows (JNotes, JSnap, JBrowser):
 3. In `apps/<app>/index.html`, update the version, size, the Download link and the zip name in the
    install steps. On `index.html` and in `src/app/components/Store/index.tsx`, update the size.
 
+For JBrowser, the version is `Version` in `JBrowserApp.cs` rather than `build.ps1`, and `build.ps1` also
+makes `dist\jbrowser.json`: copy it into `downloads\` with the zip, replacing the old one. Installed copies
+of JBrowser read it to update themselves, so the zip it names must be in `downloads\` too.
+
 jterm (Windows):
 
 1. In the jterm repository, raise the version (see its CONTRIBUTING) and push a `vX.Y.Z` tag. Its
